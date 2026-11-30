@@ -192,19 +192,20 @@ p {
 
 
 /* Własny rozmiar odtwarzacza Zeno.fm (zmieniaj wartości wedle uznania) */
+/* Wersja komputerowa (powyżej 900px) */
 iframe[src*="zeno.fm"] {
-  width: 320px !important;
-  height: 220px !important;
+  width: 380px !important;
+  height: 250px !important;
   min-height: 0 !important;
   max-width: 100%;
 }
 
+/* Wersja mobilna (do 900px) */
 @media (max-width: 900px) {
   iframe[src*="zeno.fm"] {
     width: 280px !important;
-    height: 200px !important;
+    height: 210px !important;
     min-height: 0 !important;
     max-width: 100%;
   }
 }
-
