@@ -214,8 +214,8 @@ a:hover {
 
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 95%;
-    max-width: 100%;
+    width: 90%;
+    max-width: 90%;
     margin-left: auto;
     margin-right: auto;
   }
