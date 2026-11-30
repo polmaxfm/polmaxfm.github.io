@@ -73,15 +73,15 @@ a:hover {
   background-color: brown;
 }
 
-/* Poziome menu z zawijaniem na kolejne wiersze, gdy brakuje miejsca */
+/* Poziome menu z mniejszymi odstępami i zawijaniem na kolejne wiersze */
 .navbar {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: 6px;
-  padding: 6px;
+  gap: 3px;
+  padding: 4px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -159,8 +159,8 @@ a:hover {
   }
 
   .navbar {
-    gap: 4px;
-    padding: 4px;
+    gap: 2px;
+    padding: 3px;
   }
 
   .navbar > a,
