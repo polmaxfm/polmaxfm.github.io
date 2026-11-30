@@ -121,12 +121,18 @@ a:hover {
   cursor: pointer;
 }
 
+/* Rozwijane podmenu – pełne tło, brak mieszania z sąsiednimi kafelkami */
 .navbar .subnav-content {
   display: none;
   flex-direction: column;
-  min-width: 180px;
+  min-width: 190px;
+  background-color: #164a24;
+  border: 1px solid #0b2913;
+  border-radius: 4px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
   z-index: 999;
   box-sizing: border-box;
+  overflow: hidden;
 }
 
 .navbar .subnav:hover .subnav-content,
@@ -137,8 +143,20 @@ a:hover {
 .navbar .subnav-content a {
   display: block;
   width: 100%;
+  padding: 7px 12px;
   text-align: left;
+  color: #ffffff;
+  background-color: #164a24;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   box-sizing: border-box;
+}
+
+.navbar .subnav-content a:last-child {
+  border-bottom: none;
+}
+
+.navbar .subnav-content a:hover {
+  background-color: #246e38;
 }
 
 /* ==========================================
