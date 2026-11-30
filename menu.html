@@ -1,4 +1,4 @@
-﻿﻿<html>
+<html>
 
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -6,20 +6,22 @@
 
 <style>
 .navbar {
-  overflow: hidden;
+  overflow: visible;
   margin-top: -1em;
-  background-color: #333; 
+  background-color: #333;
   width: 97%;
   border-radius: 12px;
   border: 3px solid brown;
   padding: 4px;
-          display: flex;
-          flex-wrap: wrap;
-  }
+  display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+}
 
 .navbar a {
   float: left;
   font-size: 16px;
+  font-weight: bold;
   color: white;
   text-align: center;
   padding: 9px 8px;
@@ -28,18 +30,26 @@
   border-radius: 12px;
   background-color: green;
   margin: 2px 2px;
-       flex: 1 0 auto;
+  flex: 1 0 auto;
+  max-width: 240px;
+  box-sizing: border-box;
 }
 
-
 .subnav {
-  overflow: hidden;
+  overflow: visible;
   float: left;
-      
+  position: relative;
+  flex: 1 0 auto;
+  max-width: 240px;
+  display: inline-flex;
+  align-items: stretch;
+  box-sizing: border-box;
 }
 
 .subnav .subnavbtn {
   font-size: 16px;
+  font-weight: bold;
+  width: 100%;
   border: none;
   color: white;
   padding: 9px 7px;
@@ -48,34 +58,37 @@
   border-radius: 12px;
   font-family: inherit;
   margin: 2px 2px;
+  cursor: pointer;
+  box-sizing: border-box;
 }
 
-
-  .navbar a:hover, .subnav:hover .subnavbtn {
+.navbar a:hover, .subnav:hover .subnavbtn {
   background-color: red;
   border-radius: 12px;
 }
 
-
 .subnav-content {
   display: none;
   position: absolute;
+  top: 100%;
   left: 0;
   background-color: olive;
   width: 95%;
-  z-index: 1;
+  z-index: 10;
   border-radius: 10px;
   text-align: center;
-    margin: 0px 25px;
-}  
-  
-  
+  margin: 0px 25px;
+  box-sizing: border-box;
+}
 
 .subnav-content a {
   float: left;
+  font-size: 16px;
+  font-weight: bold;
   color: white;
   text-decoration: none;
   background-color: red;
+  max-width: none;
 }
 
 .subnav-content a:hover {
@@ -87,24 +100,34 @@
   display: block;
 }
 
-
 .navbar a.active {
   background-color: #ffcc00;
   color: black;
   border-radius: 12px;
 }
 
+@media (max-width: 900px) {
+  .navbar a,
+  .subnav,
+  .subnav .subnavbtn,
+  .subnav-content a {
+    font-size: 15px;
+  }
+
+  .navbar a,
+  .subnav {
+    max-width: 190px;
+  }
+
+  .subnav-content {
+    width: 100%;
+    margin: 2px 0;
+  }
+}
 </style>
 
 </head>
 <body>
-
-
-
-
-
-
-
 
 <div class="navbar">
   <a href="index.html" class="active">HOME</a>
@@ -119,16 +142,14 @@
   <a href="polmax-koledy.html" title="Polmax Kolędy">Kolędy</a>
   <a href="radyjko6.html">Radyjko6</a>
 
-  
-
   <div class="subnav">
     <button class="subnavbtn">Stacje</button>
-      <div class="subnav-content">
+    <div class="subnav-content">
       <a href="polmax3.html">Polmax3</a>
       <a href="polmax4.html">Polmax4</a>
       <a href="redmax.html">Redmax</a>
       <a href="radyjko6.html">Radyjko6</a>
-      <a href="polmax-koledy.html">Polmax Kolędy</a>      
+      <a href="polmax-koledy.html">Polmax Kolędy</a>
       <a href="ftb.html">FTB</a>
       <a href="discoparty.html">Discoparty</a>
       <a href="discoradio.html">Disco Radio</a>
@@ -137,18 +158,16 @@
       <a href="https://radioparty.pl" target="_blank">Radio Party</a>
       <a href="red7.html">Red 7</a>
       <a href="slaskie.html">Śląskie Radio</a>
-      <a href="http://radioslask.pl/webplayer" target="_blank">Radio Śląsk</a>  
+      <a href="http://radioslask.pl/webplayer" target="_blank">Radio Śląsk</a>
       <a href="raute.html">Raute Musik FM</a>
       <a href="https://red7.pl" target="_blank">Red 7</a>
       <a href="folk.html">Folk Radio</a>
-      <a href="http://radioryn.freeoda.com" target="_blank" target="_blank">Radio Ryn</a>
+      <a href="http://radioryn.freeoda.com" target="_blank">Radio Ryn</a>
       <a href="http://proxima.shoutca.st:9045/stream" target="_blank">Radio Alex Zakopane</a>
       <a href="https://radioalex.com.pl/play/index.php?02" target="_blank">Nowe Radio Alex</a>
-      <a href="http://p.onlineradiobox.com/pl/radiohit1076/player/?cs=pl.radiohit1076&played=1" target="_blank">HIT Włocławek</a>    
-</div>
-  </div> 
-
-
+      <a href="http://p.onlineradiobox.com/pl/radiohit1076/player/?cs=pl.radiohit1076&played=1" target="_blank">HIT Włocławek</a>
+    </div>
+  </div>
 
   <div class="subnav">
     <button class="subnavbtn">Services</button>
@@ -160,7 +179,7 @@
       <a href="Radio_Polmax_FM.apk" title="Aplikacja Radio Polmax FM na Android" download>Aplikacja Polmax [Android]</a>
       <a href="https://www.google.pl">Google</a>
     </div>
-  </div> 
+  </div>
 
   <div class="subnav">
     <button class="subnavbtn">P</button>
@@ -171,7 +190,7 @@
     </div>
   </div>
 
-<div class="subnav">
+  <div class="subnav">
     <button class="subnavbtn">m</button>
     <div class="subnav-content">
       <a href="https://polmaxfm.github.io">polmaxfm.github.io</a>
@@ -192,8 +211,6 @@
 
   <a href="webplayer1.html" title="Odtwarzacz Web Player stacji Radiowych">W</a>
 </div>
-
-
 
 </body>
 </html>
