@@ -73,7 +73,7 @@ a:hover {
   background-color: brown;
 }
 
-/* Poziome menu: ten sam rozmiar liter, wypełnianie wierszy i zawijanie */
+/* Poziome menu: ten sam rozmiar liter wszędzie, wypełnianie wiersza bez przesadnego rozciągania */
 .navbar {
   display: flex;
   flex-direction: row;
@@ -130,10 +130,13 @@ a:hover {
   }
 
   .navbar,
+  .navbar * {
+    font-size: 15px !important;
+  }
+
   .navbar > a,
-  .navbar .subnav .subnavbtn,
-  .navbar .subnav-content a {
-    font-size: 15px;
+  .navbar > .subnav {
+    max-width: 220px;
   }
 
   .navbar > a,
@@ -181,10 +184,13 @@ a:hover {
   }
 
   .navbar,
+  .navbar * {
+    font-size: 13px !important;
+  }
+
   .navbar > a,
-  .navbar .subnav .subnavbtn,
-  .navbar .subnav-content a {
-    font-size: 13px;
+  .navbar > .subnav {
+    max-width: 175px;
   }
 
   .navbar > a,
@@ -208,8 +214,8 @@ a:hover {
 
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 80%;
-    max-width: 90%;
+    width: 95%;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
