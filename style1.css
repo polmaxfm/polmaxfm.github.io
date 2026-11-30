@@ -93,7 +93,7 @@ p {
   /* Tu łatwo zmienisz szerokość paneli 10 i 11 (np. na 70%, 80% lub 85%) */
   div.panel10,
   div.panel11 {
-    width: 70% !important;
+    width: 80% !important;
     max-width: 95% !important;
     min-width: 0 !important;
   }
@@ -185,3 +185,26 @@ p {
     word-break: break-word;
   }
 }
+
+
+
+
+
+
+/* Własny rozmiar odtwarzacza Zeno.fm (zmieniaj wartości wedle uznania) */
+iframe[src*="zeno.fm"] {
+  width: 320px !important;
+  height: 220px !important;
+  min-height: 0 !important;
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  iframe[src*="zeno.fm"] {
+    width: 280px !important;
+    height: 200px !important;
+    min-height: 0 !important;
+    max-width: 100%;
+  }
+}
+
