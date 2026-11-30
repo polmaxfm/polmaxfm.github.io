@@ -73,7 +73,7 @@ a:hover {
   background-color: brown;
 }
 
-/* Poziome menu - kafelki dopasowane do tekstu, w miarę równe w wierszu */
+/* Poziome menu - bez nadmiernego rozciągania krótkich napisów */
 .navbar {
   display: flex;
   flex-direction: row;
@@ -89,7 +89,7 @@ a:hover {
 
 .navbar > a,
 .navbar > .subnav {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   margin: 0;
   float: none;
   box-sizing: border-box;
@@ -130,8 +130,8 @@ a:hover {
 
   .navbar > a,
   .navbar > .subnav {
-    min-width: 110px;
-    max-width: 260px;
+    min-width: 90px;
+    max-width: 240px;
   }
 
   .navbar > a,
@@ -181,8 +181,8 @@ a:hover {
 
   .navbar > a,
   .navbar > .subnav {
-    min-width: 85px;
-    max-width: 220px;
+    min-width: 70px;
+    max-width: 200px;
   }
 
   .navbar > a,
