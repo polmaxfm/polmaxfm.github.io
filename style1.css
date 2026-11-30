@@ -73,15 +73,15 @@ a:hover {
   background-color: brown;
 }
 
-/* Poziome menu - bez nadmiernego rozciągania krótkich napisów */
+/* Poziome menu - minimalne odstępy i wypełnianie wiersza bez przesadnego rozciągania */
 .navbar {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   justify-content: center;
   align-items: stretch;
-  gap: 3px;
-  padding: 4px;
+  gap: 2px;
+  padding: 3px;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -89,7 +89,7 @@ a:hover {
 
 .navbar > a,
 .navbar > .subnav {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   margin: 0;
   float: none;
   box-sizing: border-box;
@@ -130,13 +130,13 @@ a:hover {
 
   .navbar > a,
   .navbar > .subnav {
-    min-width: 90px;
-    max-width: 240px;
+    min-width: 85px;
+    max-width: 220px;
   }
 
   .navbar > a,
   .navbar .subnav .subnavbtn {
-    padding: 9px 14px;
+    padding: 8px 12px;
     font-size: 15px;
   }
 
@@ -175,19 +175,19 @@ a:hover {
   }
 
   .navbar {
-    gap: 2px;
-    padding: 3px;
+    gap: 1px;
+    padding: 2px;
   }
 
   .navbar > a,
   .navbar > .subnav {
-    min-width: 70px;
-    max-width: 200px;
+    min-width: 68px;
+    max-width: 185px;
   }
 
   .navbar > a,
   .navbar .subnav .subnavbtn {
-    padding: 7px 9px;
+    padding: 7px 8px;
     font-size: 13px;
   }
 
@@ -207,8 +207,8 @@ a:hover {
 
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 80%;
-    max-width: 95%;
+    width: 95%;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
