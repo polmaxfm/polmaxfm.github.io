@@ -49,6 +49,8 @@ img {
 }
 a {
   text-decoration: none;
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 
 a:hover {
