@@ -176,9 +176,40 @@ a:hover {
     margin-bottom: 4px;
   }
 
+
+
+
+  
+
   iframe[src*="zeno.fm"] {
     width: 280px;
     height: 210px;
     max-width: 100%;
   }
 }
+
+
+
+/* Komputer – węższy, zgrabny czat na środku */
+@media (min-width: 901px) {
+  script[src*="shoutboxy.pl"] + div,
+  script[src*="shoutboxy.pl"] + iframe {
+    width: 520px;
+    max-width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* Telefon – dopasowanie do ekranu */
+@media (max-width: 900px) {
+  script[src*="shoutboxy.pl"] + div,
+  script[src*="shoutboxy.pl"] + iframe {
+    width: 95%;
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
