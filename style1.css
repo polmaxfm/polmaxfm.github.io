@@ -95,8 +95,8 @@ p {
 
   div.panel10,
   div.panel11 {
-    width: 70%;
-    max-width: 900px;
+    width: 60%;
+    max-width: 800px;
   }
 
   iframe[src*="zeno.fm"] {
@@ -130,7 +130,7 @@ p {
   div.panel10,
   div.panel11 {
     width: 94%;
-    max-width: 100%;
+    max-width: 94%;
   }
 
   p {
