@@ -73,7 +73,7 @@ a:hover {
   background-color: brown;
 }
 
-/* Poziome menu - minimalne odstępy i wypełnianie wiersza bez przesadnego rozciągania */
+/* Poziome menu: małe kafelki zależne od długości tekstu, bez pustych miejsc */
 .navbar {
   display: flex;
   flex-direction: row;
@@ -90,6 +90,7 @@ a:hover {
 .navbar > a,
 .navbar > .subnav {
   flex: 1 1 auto;
+  min-width: 0;
   margin: 0;
   float: none;
   box-sizing: border-box;
@@ -130,14 +131,13 @@ a:hover {
 
   .navbar > a,
   .navbar > .subnav {
-    min-width: 85px;
-    max-width: 220px;
+    max-width: 190px;
   }
 
   .navbar > a,
   .navbar .subnav .subnavbtn {
-    padding: 8px 12px;
-    font-size: 15px;
+    padding: 6px 10px;
+    font-size: 14px;
   }
 
   iframe[src*="zeno.fm"] {
@@ -181,14 +181,13 @@ a:hover {
 
   .navbar > a,
   .navbar > .subnav {
-    min-width: 68px;
-    max-width: 185px;
+    max-width: 150px;
   }
 
   .navbar > a,
   .navbar .subnav .subnavbtn {
-    padding: 7px 8px;
-    font-size: 13px;
+    padding: 5px 7px;
+    font-size: 12px;
   }
 
   .subnav-content {
@@ -207,8 +206,8 @@ a:hover {
 
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 60%;
-    max-width: 80%;
+    width: 95%;
+    max-width: 100%;
     margin-left: auto;
     margin-right: auto;
   }
