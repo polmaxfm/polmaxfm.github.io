@@ -11,7 +11,7 @@
 <META NAME="ROBOTS" CONTENT="all" />
 
 <link href="images/giphy.ico" rel="shortcut icon" type="image/x-icon"/>
-<link href="style1.css?v=2" rel="stylesheet" type="text/css"/>
+<link href="style1.css" rel="stylesheet" type="text/css"/>
 
   
   
@@ -48,7 +48,7 @@
   <!-- load menu with AJAX -->
   <script>
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'menu.html?v=2', true);
+    xhr.open('GET', 'menu.html', true);
     xhr.onreadystatechange = function() {
       if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
         document.getElementById('menuContainer').innerHTML = xhr.responseText;
