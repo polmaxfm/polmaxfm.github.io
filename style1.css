@@ -28,7 +28,8 @@ div.panel10 {
   width: 95%;
   max-width: 900px;
   margin: 0 auto;
-  background-color: rgba(0, 32, 48, 0.7);
+  background-color: rgba(0, 32, 48, 0.72);
+  color: #ffffff;
   border: 2px solid black;
   border-radius: 14px;
   text-align: center;
@@ -38,17 +39,24 @@ div.panel10 {
 div.panel10 p {
   margin: 4px;
   font-size: 28px;
+  color: #ffffff;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
 }
 
 div.panel11 {
   width: 95%;
   max-width: 900px;
   margin: 0 auto;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
   border: 2px solid black;
   border-radius: 14px;
   text-align: center;
   box-sizing: border-box;
+}
+
+div.panel11 p {
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
 }
 
 img {
