@@ -136,8 +136,8 @@ p {
   iframe[src*="czat"],
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 80%;
-    max-width: 80%;
+    width: 380px;
+    max-width: 380px;
     height: 350px;
     margin-left: auto;
     margin-right: auto;
