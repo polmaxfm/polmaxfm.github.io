@@ -96,6 +96,20 @@ p {
   }
 
   
+iframe[src*="shoutbox"],
+  iframe[src*="czat"],
+  script[src*="shoutboxy.pl"] + div,
+  script[src*="shoutboxy.pl"] + iframe {
+    width: 4700px;
+    max-width: 60%;
+    height: 380px;
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+  }
+}
+
+
 
 /* ==========================================
    WERSJA MOBILNA
