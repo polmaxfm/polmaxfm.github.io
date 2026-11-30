@@ -73,7 +73,7 @@ a:hover {
   background-color: brown;
 }
 
-/* Poziome menu: większa czcionka, różna szerokość zależna od tekstu, wypełnianie pustych miejsc */
+/* Poziome menu: większa czcionka, mniejszy padding, bez rozciągania na cały ekran przy obrocie */
 .navbar {
   display: flex;
   flex-direction: row;
@@ -91,7 +91,6 @@ a:hover {
 .navbar > .subnav {
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 100%;
   margin: 0;
   float: none;
   box-sizing: border-box;
@@ -130,14 +129,19 @@ a:hover {
     max-width: 70%;
   }
 
+  .navbar > a,
+  .navbar > .subnav {
+    max-width: 300px;
+  }
+
   .navbar,
   .navbar * {
-    font-size: 18px !important;
+    font-size: 20px !important;
   }
 
   .navbar > a,
   .navbar .subnav .subnavbtn {
-    padding: 9px 14px;
+    padding: 6px 10px;
   }
 
   iframe[src*="zeno.fm"] {
@@ -179,14 +183,19 @@ a:hover {
     padding: 2px;
   }
 
+  .navbar > a,
+  .navbar > .subnav {
+    max-width: 220px;
+  }
+
   .navbar,
   .navbar * {
-    font-size: 15px !important;
+    font-size: 17px !important;
   }
 
   .navbar > a,
   .navbar .subnav .subnavbtn {
-    padding: 8px 10px;
+    padding: 5px 8px;
   }
 
   .subnav-content {
@@ -205,8 +214,8 @@ a:hover {
 
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 95%;
-    max-width: 100%;
+    width: 85%;
+    max-width: 85%;
     margin-left: auto;
     margin-right: auto;
   }
