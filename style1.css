@@ -106,16 +106,28 @@ p {
   .navbar {
     display: flex !important;
     flex-wrap: wrap !important;
-    justify-content: center;
-    gap: 6px;
+    justify-content: flex-start !important;
+    gap: 6px !important;
   }
 
   .navbar a,
-  .subnav,
-  .subnav .subnavbtn {
+  .subnav {
     float: none !important;
-    flex: 0 1 auto !important;
-    max-width: 100%;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .navbar a {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .subnav .subnavbtn {
+    width: 100% !important;
+    text-align: center;
   }
 
   .subnav-content {
@@ -139,7 +151,6 @@ p {
   .navbar a,
   .subnav-content a,
   div.panel11 a {
-    display: inline-block;
     max-width: 100% !important;
     white-space: normal !important;
     overflow-wrap: anywhere !important;
