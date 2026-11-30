@@ -1,4 +1,4 @@
-Body {
+﻿﻿body {
   background-image: url("images/tlo111.jpg");
   font-family: Arial, Helvetica, sans-serif;
   margin-left: 0px;
@@ -6,76 +6,50 @@ Body {
   margin-top: 0px;
   margin-bottom: 0px;
   width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
   text-align: center;
-}
-
-html {
-  max-width: 100%;
-  box-sizing: border-box;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
 }
 
 div.panel12 {
   width: 100%;
-  max-width: 100%;
-  overflow: visible;
-  overflow-wrap: break-word;
+  overflow: auto;
   word-wrap: break-word;
   text-align: center;
 }
 
-div.panel10 {
-  width: 95%;
-  min-width: 0;
-  max-width: 70%;
-  background-color: #002030;
-  border: 2px solid black;
-  filter: alpha(opacity=60);
-  opacity: 0.7;
-  -moz-opacity: 0.7;
-  border-radius: 14px;
-  text-align: center;
-}
 
+div.panel10 {
+width: 95%;
+min-width: 350px;
+max-width: 70%;
+background-color: #002030;
+border: 2px solid black;
+filter: alpha(opacity=60);
+opacity: 0.7;
+-moz-opacity: 0.7;
+border-radius: 14px;
+text-align: center;
+}
 div.panel10 p {
-  margin: 4px 4px 4px 4px;
+margin: 4px 4px 4px 4px;
 }
 
 div.panel11 {
-  background-color: rgba(0, 0, 0, 0.5);
-  border: 2px solid black;
-  min-width: 0;
-  max-width: 70%;
-  border-radius: 14px;
-  text-align: center;
+background-color: rgba(0,0,0,0.5);
+border: 2px solid black;
+min-width: 350px;
+max-width: 70%;
+border-radius: 14px;
+text-align: center;
 }
 
-img,
-video,
-iframe,
-svg,
-table,
-pre,
-code {
-  max-width: 100%;
-  height: auto;
-}
+
 
 img {
   border-radius: 13px;
 }
-
 a {
   text-decoration: none;
   overflow-wrap: anywhere;
-  word-break: break-word;
   max-width: 100%;
 }
 
@@ -84,128 +58,6 @@ a:hover {
 }
 
 p {
-  font-size: 25px;
-  margin: 2px;
-}
-
-/* Dopasowanie na telefony i mniejsze ekrany */
-@media (max-width: 900px) {
-  /* Tu łatwo zmienisz szerokość paneli 10 i 11 (np. na 70%, 80% lub 85%) */
-  div.panel10,
-  div.panel11 {
-    width: 85% !important;
-    max-width: 95% !important;
-    min-width: 0 !important;
-  }
-
-  div.panel12,
-  #menuContainer,
-  .navbar,
-  .subnav-content {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-width: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-  }
-
-  /* Mniejszy odstęp między zielonymi kafelkami */
-  .navbar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    justify-content: flex-start !important;
-    gap: 2px !important;
-    padding: 2px !important;
-  }
-
-  .navbar a,
-  .subnav {
-    float: none !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    margin: 1px !important;
-  }
-
-  .navbar a {
-    display: flex !important;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 7px 6px !important;
-  }
-
-  .subnav .subnavbtn {
-    width: 100% !important;
-    text-align: center;
-    padding: 7px 6px !important;
-    margin: 0 !important;
-  }
-
-  .subnav-content {
-    position: static !important;
-    left: auto !important;
-    margin-top: 4px !important;
-    margin-bottom: 4px !important;
-  }
-
-  .subnav-content a {
-    float: none !important;
-    display: inline-block;
-  }
-
-  iframe {
-    width: 100% !important;
-    max-width: 100% !important;
-    min-height: 180px;
-  }
-
-  a,
-  .navbar a,
-  .subnav-content a {
-    max-width: 100% !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
-  }
-
-  div.panel11 a {
-    display: inline;
-    max-width: 100% !important;
-    white-space: normal !important;
-    overflow-wrap: anywhere !important;
-    word-break: break-word !important;
-  }
-
-  p,
-  div,
-  span,
-  li {
-    overflow-wrap: break-word;
-    word-break: break-word;
-  }
-}
-
-
-
-
-
-
-/* Własny rozmiar odtwarzacza Zeno.fm (zmieniaj wartości wedle uznania) */
-/* Wersja komputerowa (powyżej 900px) */
-iframe[src*="zeno.fm"] {
-  width: 410px !important;
-  height: 280px !important;
-  min-height: 0 !important;
-  max-width: 100%;
-}
-
-/* Wersja mobilna (do 900px) */
-@media (max-width: 900px) {
-  iframe[src*="zeno.fm"] {
-    width: 280px !important;
-    height: 210px !important;
-    min-height: 0 !important;
-    max-width: 100%;
-  }
+   font-size: 25px;
+   margin: 2px;
 }
