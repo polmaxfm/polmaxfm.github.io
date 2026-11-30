@@ -1,4 +1,4 @@
-html,
+Html,
 body {
   margin: 0;
   padding: 0;
@@ -129,6 +129,7 @@ p {
     margin-right: auto;
     display: block;
   }
+}
 
 /* ==========================================
    WERSJA MOBILNA
@@ -168,3 +169,4 @@ p {
     margin-right: auto;
     display: block;
   }
+}
