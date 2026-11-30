@@ -29,7 +29,7 @@ div.panel10 {
   max-width: 900px;
   margin: 0 auto;
   background-color: rgba(0, 32, 48, 0.72);
-  color: #ffffff;
+  color: #ffff00; /* <--- ŻÓŁTY TEKST W PANEL10 */
   border: 2px solid black;
   border-radius: 14px;
   text-align: center;
@@ -39,7 +39,6 @@ div.panel10 {
 div.panel10 p {
   margin: 4px;
   font-size: 28px;
-  color: #ffffff;
   text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.9);
 }
 
@@ -48,7 +47,7 @@ div.panel11 {
   max-width: 900px;
   margin: 0 auto;
   background-color: rgba(0, 0, 0, 0.62);
-  color: #ffffff;
+  color: #00ff00; /* <--- ZIELONY TEKST W PANEL11 */
   border: 2px solid black;
   border-radius: 14px;
   text-align: center;
@@ -59,6 +58,11 @@ div.panel11 p {
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.85);
 }
 
+div.panel11 a {
+  color: #ffffff; /* <--- BIAŁE LINKI W PANEL11 */
+  text-decoration: underline;
+}
+
 img {
   max-width: 100%;
   height: auto;
@@ -66,6 +70,7 @@ img {
 }
 
 a {
+  color: #ffffff;
   text-decoration: none;
   overflow-wrap: anywhere;
   max-width: 100%;
