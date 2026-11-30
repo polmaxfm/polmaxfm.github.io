@@ -85,7 +85,7 @@ p {
 
   div.panel10,
   div.panel11 {
-    width: 75%;
+    width: 69%;
     max-width: 70%;
   }
 
@@ -101,7 +101,7 @@ iframe[src*="shoutbox"],
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
     width: 470px;
-    max-width: 60%;
+    max-width: 70%;
     height: 370px;
     margin-left: auto;
     margin-right: auto;
@@ -121,8 +121,8 @@ iframe[src*="shoutbox"],
 
   div.panel10,
   div.panel11 {
-    width: 95%;
-    max-width: 96%;
+    width: 94%;
+    max-width: 95%;
   }
 
   p {
@@ -139,8 +139,8 @@ iframe[src*="shoutbox"],
   iframe[src*="czat"],
   script[src*="shoutboxy.pl"] + div,
   script[src*="shoutboxy.pl"] + iframe {
-    width: 320px;
-    max-width: 320px;
+    width: 98%;
+    max-width: 98%;
     height: 370px;
     margin-left: auto;
     margin-right: auto;
