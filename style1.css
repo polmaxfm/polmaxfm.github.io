@@ -1,4 +1,99 @@
-﻿body {
+/* Dopasowanie ogólne i bez wypychania na boki */
+html,
+body {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Panele oraz media wewnątrz układu */
+.panel12,
+.panel10,
+.panel11,
+#menuContainer {
+  max-width: 100%;
+}
+
+img,
+video,
+iframe,
+svg,
+table,
+pre,
+code {
+  max-width: 100%;
+  height: auto;
+}
+
+p,
+div,
+span,
+a,
+li {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Dopasowanie na urządzenia mobilne */
+@media (max-width: 900px) {
+  .panel10,
+  .panel11,
+  .panel12 {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  iframe {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #menuContainer nav,
+  #menuContainer ul,
+  #menuContainer .menu,
+  #menuContainer .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+    gap: 8px 12px;
+  }
+
+  #menuContainer a,
+  #menuContainer li {
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+body {
   background-image: url("images/tlo111.jpg");
   font-family: Arial, Helvetica, sans-serif;
   margin-left: 0px;
