@@ -24,25 +24,43 @@
 
 <body>
 
-<img src="/images/rzekachmury.jpg" style="position:fixed; left:0; right:0; top:0; bottom:0; width:100vw; height:100vh; z-index:-1;">
+<img src="images/rzekachmury.jpg" style="position:fixed; left:0; right:0; top:0; bottom:0; width:100vw; height:100vh; z-index:-1;">
 <center>
 
 
-  <!-- placeholder for menu -->
-  <div id="menuContainer"></div>
 
-  <!-- load menu with AJAX -->
-  <script>
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'menu.html', true);
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-        document.getElementById('menuContainer').innerHTML = xhr.responseText;
+<!-- placeholder for menu -->
+<div id="menuContainer"></div>
+
+<!-- load menu with AJAX -->
+<script>
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'menu.html', true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+      var container = document.getElementById('menuContainer');
+      if (!container) return;
+      container.innerHTML = xhr.responseText;
+
+      var scripts = container.querySelectorAll('script');
+      for (var i = 0; i < scripts.length; i++) {
+        var oldScript = scripts[i];
+        var newScript = document.createElement('script');
+        if (oldScript.src) {
+          newScript.src = oldScript.src;
+        } else {
+          newScript.textContent = oldScript.textContent;
+        }
+        document.body.appendChild(newScript);
       }
-    };
-    xhr.send();
-  </script>
 
+      if (typeof window.initPolmaxMenu === 'function') {
+        window.initPolmaxMenu();
+      }
+    }
+  };
+  xhr.send();
+</script>
 <!--  menu tu koniec -->
 
 
@@ -64,10 +82,10 @@ Radio Misiek <br>
 - biesiada , dance</b></p></div>
 <br>
 <br>
-<img src="/images/radio-misiek.jpg" width="270">
+<img src="images/radio-misiek.jpg" width="270">
 <br>
 <br>
-<img src="/images/misiek.png" width="270">
+<img src="images/misiek.png" width="270">
 <br>
 <br>
 <iframe src="https://zeno.fm/player/misiek" width="380" height="250" frameborder="0" scrolling="no"></iframe><br>
@@ -100,7 +118,7 @@ słuchaj w winampie
 <br>
 albo w swoim odtwarzaczu skopiuj link
 <br>
-<br><a href="http://stream.zeno.fm/5hfdntgf8yzuv"><img src="/images/winamp.png" width="150" height="150">
+<br><a href="http://stream.zeno.fm/5hfdntgf8yzuv"><img src="images/winamp.png" width="150" height="150">
 <br><font color="white">
 http://stream.zeno.fm/5hfdntgf8yzuv</font></a>
 <br>
@@ -117,14 +135,14 @@ http://stream.zeno.fm/5hfdntgf8yzuv</font></a>
 
 
 
-<img src="/images/szlaczek.png">
+<img src="images/szlaczek.png">
 <br>
 <br>
 <br>
 <br>
 <br>
 <br>
-<img src="/images/misiek1.jpg" width="70%">
+<img src="images/misiek1.jpg" width="70%">
 <br>
 <br>
 <br>
