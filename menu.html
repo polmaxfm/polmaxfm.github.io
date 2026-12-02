@@ -1,193 +1,403 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="pl">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1"/>
-
-
-<style>
-.navbar {
-  overflow: hidden;
-  margin-top: 8px;
-  background-color: #333; 
-  width: 97%;
-  border-radius: 12px;
-  border: 3px solid brown;
-  padding: 4px;
-  display: flex;
-  flex-wrap: wrap;
-  box-sizing: border-box;
-}
-
-.navbar a {
-  float: left;
-  font-size: 18px;
-  font-weight: bold;
-  color: white;
-  text-align: center;
-  padding: 5px 6px;
-  text-decoration: none;
-  border: 3px solid blue;
-  border-radius: 12px;
-  background-color: green;
-  margin: 2px 2px;
-  flex: 1 0 auto;
-  max-width: 240px;
-  box-sizing: border-box;
-}
-
-.subnav {
-  overflow: hidden;
-  float: left;
-  flex: 1 0 auto;
-  max-width: 240px;
-  box-sizing: border-box;
-}
-
-.subnav .subnavbtn {
-  font-size: 18px;
-  font-weight: bold;
-  width: 100%;
-  border: none;
-  color: white;
-  padding: 5px 6px;
-  background-color: green;
-  border: 3px solid blue;
-  border-radius: 12px;
-  font-family: inherit;
-  margin: 2px 2px;
-  box-sizing: border-box;
-}
-
-.navbar a:hover, .subnav:hover .subnavbtn {
-  background-color: red;
-  border-radius: 12px;
-}
-
-.subnav-content {
-  display: none;
-  position: absolute;
-  left: 0;
-  background-color: olive;
-  width: 95%;
-  z-index: 1;
-  border-radius: 10px;
-  text-align: center;
-  margin: 0px 25px;
-}
-
-.subnav-content a {
-  float: left;
-  font-size: 18px;
-  font-weight: bold;
-  padding: 5px 6px;
-  color: white;
-  text-decoration: none;
-  background-color: red;
-  max-width: none;
-}
-
-.subnav-content a:hover {
-  background-color: yellow;
-  color: black;
-}
-
-.subnav:hover .subnav-content {
-  display: block;
-}
-
-.navbar a.active {
-  background-color: #ffcc00;
-  color: black;
-  border-radius: 12px;
-}
-
-</style>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu Polmax</title>
 </head>
 <body>
+  <style>
+    .polmax-menu-root,
+    .polmax-menu-root *,
+    .polmax-menu-root *::before,
+    .polmax-menu-root *::after {
+      box-sizing: border-box;
+    }
 
-<div class="navbar">
-  <a href="index.html" class="active">HOME</a>
-  <a href="index.html">POLMAX</a>
-  <a href="polmax2.html">Polmax2</a>
-  <a href="polmax3.html">Polmax3</a>
-  <a href="polmax4.html">Polmax4</a>
-  <a href="redmax.html">Redmax</a>
-  <a href="misiek.html">Misiek</a>
-  <a href="aniolek.html">Aniołek</a>
-  <a href="zabawa.html">Zabawa</a>
-  <a href="polmax-koledy.html" title="Polmax Kolędy">Kolędy</a>
-  <a href="radyjko6.html">Radyjko6</a>
+    .polmax-menu-root {
+      position: relative;
+      z-index: 2147483646;
+      font-family: Arial, Helvetica, sans-serif;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      line-height: 1.3;
+      pointer-events: auto;
+    }
 
-  <div class="subnav">
-    <button class="subnavbtn">Stacje</button>
-      <div class="subnav-content">
-      <a href="polmax3.html">Polmax3</a>
-      <a href="polmax4.html">Polmax4</a>
-      <a href="redmax.html">Redmax</a>
-      <a href="radyjko6.html">Radyjko6</a>
-      <a href="polmax-koledy.html">Polmax Kolędy</a>      
-      <a href="ftb.html">FTB</a>
-      <a href="discoparty.html">Discoparty</a>
-      <a href="discoradio.html">Disco Radio</a>
-      <a href="voxfm.html">VOX FM</a>
-      <a href="technobase.html">Technobase</a>
-      <a href="https://radioparty.pl" target="_blank">Radio Party</a>
-      <a href="red7.html">Red 7</a>
-      <a href="slaskie.html">Śląskie Radio</a>
-      <a href="http://radioslask.pl/webplayer" target="_blank">Radio Śląsk</a>  
-      <a href="raute.html">Raute Musik FM</a>
-      <a href="https://red7.pl" target="_blank">Red 7</a>
-      <a href="folk.html">Folk Radio</a>
-      <a href="http://radioryn.freeoda.com" target="_blank">Radio Ryn</a>
-      <a href="http://proxima.shoutca.st:9045/stream" target="_blank">Radio Alex Zakopane</a>
-      <a href="https://radioalex.com.pl/play/index.php?02" target="_blank">Nowe Radio Alex</a>
-      <a href="http://p.onlineradiobox.com/pl/radiohit1076/player/?cs=pl.radiohit1076&played=1" target="_blank">HIT Włocławek</a>    
-    </div>
-  </div> 
+    .polmax-menu-root .polmax-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 6px;
+      background-color: rgba(34, 34, 34, 0.92);
+      border: 2px solid #4a2b12;
+      border-radius: 10px;
+      padding: 6px;
+      width: 100%;
+      pointer-events: auto;
+    }
 
-  <div class="subnav">
-    <button class="subnavbtn">Services</button>
-    <div class="subnav-content">
-      <a href="lista-radiowa.m3u" download>Lista Radiowa .m3u</a>
-      <a href="radio-stream.m3u" download>radio-stream link</a>
-      <a href="webplayer1.html">WebPlayer Stacje</a>
-      <a href="http://polmax.5v.pl/wimpy/stacje-radiowe.html">Stacje Radiowe</a>
-      <a href="Radio_Polmax_FM.apk" title="Aplikacja Radio Polmax FM na Android" download>Aplikacja Polmax [Android]</a>
-      <a href="https://www.google.pl">Google</a>
-    </div>
-  </div> 
+    .polmax-menu-root .polmax-cat {
+      position: relative;
+      flex: 1 0 auto;
+      min-width: max-content;
+    }
 
-  <div class="subnav">
-    <button class="subnavbtn">P</button>
-    <div class="subnav-content">
-      <a href="webplayer1.html" rel="noopener">WebPlayer stacji radiowych</a>
-      <a href="#link3">Link 3</a>
-      <a href="#link4">Link 4</a>
-    </div>
+    .polmax-menu-root .polmax-home-link,
+    .polmax-menu-root .polmax-cat-btn {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 14px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-decoration: none;
+      color: #ffffff;
+      background-color: #166e22;
+      border: 2px solid #16365c;
+      border-radius: 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: background-color 0.2s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .polmax-menu-root .polmax-home-link {
+      justify-content: center;
+      background-color: #d4a800;
+      color: #111111;
+      border-color: #16365c;
+    }
+
+    .polmax-menu-root .polmax-home-link:hover {
+      background-color: #b85d04;
+      color: #ffffff;
+      border-color: #3b220e;
+    }
+
+    .polmax-menu-root .polmax-cat-btn.radio-btn {
+      background-color: #135e1d;
+      border-color: #1c4978;
+    }
+
+    .polmax-menu-root .polmax-cat-btn.sub-btn {
+      background-color: #0b497d;
+      border-color: #8f7200;
+    }
+
+    .polmax-menu-root .polmax-cat-btn:hover,
+    .polmax-menu-root .polmax-cat-btn.open {
+      background-color: #b85d04;
+      border-color: #3b220e;
+      color: #ffffff;
+    }
+
+    .polmax-menu-root .polmax-cat-label {
+      white-space: nowrap;
+      font-weight: 900;
+    }
+
+    .polmax-menu-root .polmax-arrow {
+      color: #ffcc00;
+      font-size: 17px;
+      font-weight: 900;
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .polmax-menu-root .polmax-cat-btn.open .polmax-arrow {
+      transform: rotate(180deg);
+      color: #ffffff;
+    }
+
+    .polmax-menu-root .polmax-dropdown {
+      display: none;
+      position: fixed;
+      top: 66px;
+      left: 0;
+      right: 0;
+      margin-left: auto;
+      margin-right: auto;
+      width: min(410px, calc(100vw - 24px));
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      will-change: scroll-position;
+      scrollbar-width: auto;
+      scrollbar-color: #ffcc00 #181808;
+      background-color: #242410;
+      border: 2px solid #7a6100;
+      border-radius: 10px;
+      padding: 8px 10px 44px 8px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85);
+      z-index: 2147483647;
+      pointer-events: auto;
+    }
+
+    .polmax-menu-root .polmax-dropdown::after {
+      content: "";
+      display: block;
+      height: 32px;
+      width: 100%;
+    }
+
+    .polmax-menu-root .polmax-dropdown::-webkit-scrollbar {
+      width: 10px;
+    }
+
+    .polmax-menu-root .polmax-dropdown::-webkit-scrollbar-track {
+      background: #181808;
+      border-radius: 8px;
+      margin: 4px 0;
+    }
+
+    .polmax-menu-root .polmax-dropdown::-webkit-scrollbar-thumb {
+      background: #ffcc00;
+      border-radius: 8px;
+      border: 2px solid #242410;
+    }
+
+    .polmax-menu-root .polmax-dropdown::-webkit-scrollbar-thumb:hover {
+      background: #e09f00;
+    }
+
+    .polmax-menu-root .polmax-dropdown.open {
+      display: block;
+    }
+
+    .polmax-menu-root .polmax-dropdown a {
+      display: block;
+      text-decoration: none;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      background-color: #9e1e1e;
+      border: 2px solid #16365c;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      overflow-wrap: anywhere;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .polmax-menu-root .polmax-dropdown a:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .polmax-menu-root .polmax-dropdown a:hover {
+      background-color: #ffcc00;
+      color: #111111;
+    }
+
+    @media (max-width: 600px) {
+      .polmax-menu-root .polmax-top-bar {
+        gap: 4px;
+        padding: 5px;
+      }
+
+      .polmax-menu-root .polmax-home-link,
+      .polmax-menu-root .polmax-cat-btn {
+        padding: 9px 10px;
+        font-size: 16px;
+        border-radius: 8px;
+      }
+
+      .polmax-menu-root .polmax-arrow {
+        font-size: 14px;
+      }
+
+      .polmax-menu-root .polmax-dropdown a {
+        font-size: 18px;
+        padding: 9px 11px;
+      }
+    }
+  </style>
+
+  <div class="polmax-menu-root" id="polmaxMenuRoot">
+    <nav class="polmax-top-bar" aria-label="Menu kategorii">
+      <div class="polmax-cat">
+        <a class="polmax-home-link" href="index.html">
+          <span class="polmax-cat-label">HOME</span>
+        </a>
+      </div>
+
+      <div class="polmax-cat">
+        <button class="polmax-cat-btn radio-btn" type="button" data-menu="drop-radio">
+          <span class="polmax-cat-label">Kanały Polmax</span>
+          <span class="polmax-arrow">▾</span>
+        </button>
+        <div class="polmax-dropdown" id="drop-radio">
+          <a href="index.html">POLMAX</a>
+          <a href="polmax2.html">Polmax2</a>
+          <a href="polmax3.html">Polmax3</a>
+          <a href="polmax4.html">Polmax4</a>
+          <a href="redmax.html">Redmax</a>
+          <a href="misiek.html">Misiek</a>
+          <a href="aniolek.html">Aniołek</a>
+          <a href="zabawa.html">Zabawa</a>
+          <a href="polmax-koledy.html" title="Polmax Kolędy">Kolędy</a>
+          <a href="radyjko6.html">Radyjko6</a>
+          <a href="webplayer1.html" title="Odtwarzacz Web Player stacji Radiowych">W</a>
+        </div>
+      </div>
+
+      <div class="polmax-cat">
+        <button class="polmax-cat-btn sub-btn" type="button" data-menu="drop-stacje">
+          <span class="polmax-cat-label">Stacje</span>
+          <span class="polmax-arrow">▾</span>
+        </button>
+        <div class="polmax-dropdown" id="drop-stacje">
+          <a href="polmax3.html">Polmax3</a>
+          <a href="polmax4.html">Polmax4</a>
+          <a href="redmax.html">Redmax</a>
+          <a href="radyjko6.html">Radyjko6</a>
+          <a href="polmax-koledy.html">Polmax Kolędy</a>
+          <a href="ftb.html">FTB</a>
+          <a href="discoparty.html">Discoparty</a>
+          <a href="discoradio.html">Disco Radio</a>
+          <a href="voxfm.html">VOX FM</a>
+          <a href="technobase.html">Technobase</a>
+          <a href="https://radioparty.pl" target="_blank" rel="noopener">Radio Party</a>
+          <a href="red7.html">Red 7</a>
+          <a href="slaskie.html">Śląskie Radio</a>
+          <a href="http://radioslask.pl/webplayer" target="_blank" rel="noopener">Radio Śląsk</a>
+          <a href="raute.html">Raute Musik FM</a>
+          <a href="https://red7.pl" target="_blank" rel="noopener">Red 7</a>
+          <a href="folk.html">Folk Radio</a>
+          <a href="http://radioryn.freeoda.com" target="_blank" rel="noopener">Radio Ryn</a>
+          <a href="http://proxima.shoutca.st:9045/stream" target="_blank" rel="noopener">Radio Alex Zakopane</a>
+          <a href="https://radioalex.com.pl/play/index.php?02" target="_blank" rel="noopener">Nowe Radio Alex</a>
+          <a href="http://p.onlineradiobox.com/pl/radiohit1076/player/?cs=pl.radiohit1076&played=1" target="_blank" rel="noopener">HIT Włocławek</a>
+        </div>
+      </div>
+
+      <div class="polmax-cat">
+        <button class="polmax-cat-btn sub-btn" type="button" data-menu="drop-services">
+          <span class="polmax-cat-label">Services</span>
+          <span class="polmax-arrow">▾</span>
+        </button>
+        <div class="polmax-dropdown" id="drop-services">
+          <a href="lista-radiowa.m3u" download>Lista Radiowa .m3u</a>
+          <a href="radio-stream.m3u" download>radio-stream link</a>
+          <a href="webplayer1.html">WebPlayer Stacje</a>
+          <a href="http://polmax.5v.pl/wimpy/stacje-radiowe.html">Stacje Radiowe</a>
+          <a href="Radio_Polmax_FM.apk" title="Aplikacja Radio Polmax FM na Android" download>Aplikacja Polmax [Android]</a>
+          <a href="https://www.google.pl">Google</a>
+        </div>
+      </div>
+
+      <div class="polmax-cat">
+        <button class="polmax-cat-btn sub-btn" type="button" data-menu="drop-p">
+          <span class="polmax-cat-label">P</span>
+          <span class="polmax-arrow">▾</span>
+        </button>
+        <div class="polmax-dropdown" id="drop-p">
+          <a href="webplayer1.html" rel="noopener">WebPlayer stacji radiowych</a>
+          <a href="#link3">Link 3</a>
+          <a href="#link4">Link 4</a>
+        </div>
+      </div>
+
+      <div class="polmax-cat">
+        <button class="polmax-cat-btn sub-btn" type="button" data-menu="drop-m">
+          <span class="polmax-cat-label">m</span>
+          <span class="polmax-arrow">▾</span>
+        </button>
+        <div class="polmax-dropdown" id="drop-m">
+          <a href="https://polmaxfm.github.io">polmaxfm.github.io</a>
+          <a href="sitemap.xml">sitemap.xml</a>
+          <a href="test2.html">test</a>
+          <a href="#link3">Link 3</a>
+          <a href="#link4">Link 4</a>
+          <a href="#link1">test1</a>
+          <a href="#link2">Link 2</a>
+        </div>
+      </div>
+    </nav>
   </div>
 
-  <div class="subnav">
-    <button class="subnavbtn">m</button>
-    <div class="subnav-content">
-      <a href="https://polmaxfm.github.io">polmaxfm.github.io</a>
-      <a href="sitemap.xml">sitemap.xml</a>
-      <a href="test2.html">test</a>
-      <a href="#link3">Link 3</a>
-      <a href="#link4">Link 4</a>
-      <a href="#link4">Link 4</a>
-      <a href="#link4">Link 4</a>
-      <a href="#link1">test1</a>
-      <a href="#link2">Link 2</a>
-      <a href="#link3">Link 3</a>
-      <a href="#link4">Link 4</a>
-      <a href="#link4">Link 4</a>
-      <a href="#link4">Link 4</a>
-    </div>
-  </div>
+  <script>
+    window.initPolmaxMenu = function () {
+      var root = document.getElementById("polmaxMenuRoot");
+      if (!root || root.dataset.polmaxInitialized === "1") return;
+      root.dataset.polmaxInitialized = "1";
 
-  <a href="webplayer1.html" title="Odtwarzacz Web Player stacji Radiowych">W</a>
-</div>
+      var buttons = root.querySelectorAll(".polmax-cat-btn");
+      var dropdowns = root.querySelectorAll(".polmax-dropdown");
+      var topBar = root.querySelector(".polmax-top-bar");
 
+      function updateDropdownTop() {
+        if (!topBar) return;
+        var barBottom = topBar.getBoundingClientRect().bottom;
+        var topPos = Math.max(62, Math.round(barBottom + 6));
+        dropdowns.forEach(function (drop) {
+          drop.style.top = topPos + "px";
+          drop.style.maxHeight = "calc(100vh - " + (topPos + 48) + "px)";
+        });
+      }
+
+      function closeAll(exceptId) {
+        dropdowns.forEach(function (drop) {
+          if (drop.id !== exceptId) {
+            drop.classList.remove("open");
+            drop.scrollTop = 0;
+          }
+        });
+        buttons.forEach(function (btn) {
+          if (btn.getAttribute("data-menu") !== exceptId) {
+            btn.classList.remove("open");
+          }
+        });
+      }
+
+      if (!window.__polmaxMenuDocBound) {
+        window.__polmaxMenuDocBound = true;
+
+        document.addEventListener("click", function (e) {
+          var currentRoot = document.getElementById("polmaxMenuRoot");
+          if (!currentRoot) return;
+
+          var btn = e.target.closest ? e.target.closest(".polmax-cat-btn") : null;
+          if (btn && currentRoot.contains(btn)) {
+            e.preventDefault();
+            updateDropdownTop();
+            var targetId = btn.getAttribute("data-menu");
+            var drop = document.getElementById(targetId);
+            if (!drop) return;
+
+            var willOpen = !drop.classList.contains("open");
+            closeAll(willOpen ? targetId : null);
+            drop.classList.toggle("open", willOpen);
+            btn.classList.toggle("open", willOpen);
+            if (willOpen) {
+              drop.scrollTop = 0;
+            }
+            return;
+          }
+
+          var insideDropdown = e.target.closest ? e.target.closest(".polmax-dropdown") : null;
+          if (!insideDropdown) {
+            closeAll(null);
+          }
+        }, true);
+
+        window.addEventListener("resize", updateDropdownTop);
+      }
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", window.initPolmaxMenu);
+    } else {
+      window.initPolmaxMenu();
+    }
+  </script>
 </body>
 </html>
