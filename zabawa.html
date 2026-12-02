@@ -31,24 +31,41 @@
 <center>
 
 
-  <!-- placeholder for menu -->
-  <div id="menuContainer"></div>
+  
 
-  <!-- load menu with AJAX -->
-  <script>
-    var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'menu3.html', true);
-    xhr.onreadystatechange = function() {
-      if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
-        document.getElementById('menuContainer').innerHTML = xhr.responseText;
+<!-- placeholder for menu -->
+<div id="menuContainer"></div>
+
+<!-- load menu with AJAX -->
+<script>
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'menu.html', true);
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === XMLHttpRequest.DONE && xhr.status === 200) {
+      var container = document.getElementById('menuContainer');
+      if (!container) return;
+      container.innerHTML = xhr.responseText;
+
+      var scripts = container.querySelectorAll('script');
+      for (var i = 0; i < scripts.length; i++) {
+        var oldScript = scripts[i];
+        var newScript = document.createElement('script');
+        if (oldScript.src) {
+          newScript.src = oldScript.src;
+        } else {
+          newScript.textContent = oldScript.textContent;
+        }
+        document.body.appendChild(newScript);
       }
-    };
-    xhr.send();
-  </script>
 
+      if (typeof window.initPolmaxMenu === 'function') {
+        window.initPolmaxMenu();
+      }
+    }
+  };
+  xhr.send();
+</script>
 <!--  menu tu koniec -->
-
-
 
 
 
