@@ -304,16 +304,15 @@
       color: #ffffff;
     }
 
+    /* Podmenu przypięte bezpośrednio pod kafelkiem — wysuwa się prawie do samego dołu ekranu */
     .polmax-menu-root .polmax-dropdown {
       display: none;
-      position: fixed;
-      top: 66px;
+      position: absolute;
+      top: calc(100% + 6px);
       left: 0;
-      right: 0;
-      margin-left: auto;
-      margin-right: auto;
-      width: min(410px, calc(100vw - 12px));
-      max-height: calc(100vh - 120px);
+      width: max(100%, 260px);
+      max-width: min(390px, calc(100vw - 16px));
+      max-height: calc(100vh - var(--drop-top, 64px) - 6px);
       overflow-y: auto;
       overflow-x: hidden;
       overscroll-behavior: contain;
@@ -322,17 +321,10 @@
       background-color: #242410;
       border: 2px solid #7a6100;
       border-radius: 10px;
-      padding: 8px 10px 44px 8px;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.85);
+      padding: 8px 10px 12px 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.85);
       z-index: 2147483647;
       pointer-events: auto;
-    }
-
-    .polmax-menu-root .polmax-dropdown::after {
-      content: "";
-      display: block;
-      height: 32px;
-      width: 100%;
     }
 
     .polmax-menu-root .polmax-dropdown::-webkit-scrollbar {
@@ -371,7 +363,7 @@
       transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .polmax-menu-root .polmax-dropdown a:last-of-type {
+    .polmax-menu-root .polmax-dropdown a:last-child {
       margin-bottom: 0;
     }
 
@@ -828,8 +820,6 @@
       }
 
       var storageKey = "polmax_menu_mode_v1";
-      var buttons = root.querySelectorAll(".polmax-cat-btn");
-      var dropdowns = root.querySelectorAll(".polmax-dropdown");
       var topBar = root.querySelector(".polmax-top-bar");
       var backdrop = document.getElementById("polmaxBackdrop");
       var menuBtn = document.getElementById("polmaxMenuBtn");
@@ -886,27 +876,55 @@
         }
       }
 
-      function updateDropdownTop() {
+      function fitDropdownToViewport(drop) {
+        if (!drop || !drop.classList.contains("open")) return;
+        drop.style.left = "0px";
+        drop.style.right = "auto";
+
+        var rect = drop.getBoundingClientRect();
+        var margin = 8;
+        var overflowRight = rect.right - (window.innerWidth - margin);
+
+        if (overflowRight > 0) {
+          var shiftLeft = Math.min(overflowRight, rect.left - margin);
+          if (shiftLeft > 0) {
+            drop.style.left = (-shiftLeft) + "px";
+            rect = drop.getBoundingClientRect();
+          }
+        }
+
+        // Rozciągamy panel niemal do samego dołu ekranu (6px zapasu od dolnej krawędzi)
+        var topOffset = Math.max(52, Math.round(rect.top));
+        drop.style.setProperty("--drop-top", topOffset + "px");
+        var maxToBottom = Math.max(180, window.innerHeight - topOffset - 6);
+        drop.style.maxHeight = maxToBottom + "px";
+      }
+
+      function updateDropdownLayout() {
         balanceTileRows();
-        if (!topBar) return;
-        var barBottom = topBar.getBoundingClientRect().bottom;
-        var topPos = Math.max(62, Math.round(barBottom + 6));
-        var maxH = "calc(100vh - " + (topPos + 48) + "px)";
-        dropdowns.forEach(function (drop) {
-          drop.style.top = topPos + "px";
-          drop.style.maxHeight = maxH;
+        var openDrops = root.querySelectorAll(".polmax-dropdown.open");
+        openDrops.forEach(function (drop) {
+          fitDropdownToViewport(drop);
         });
       }
 
       function closeAllDropdowns(exceptId) {
-        dropdowns.forEach(function (drop) {
-          if (drop.id !== exceptId) {
+        var allDrops = root.querySelectorAll(".polmax-dropdown");
+        allDrops.forEach(function (drop) {
+          if (!exceptId || drop.id !== exceptId) {
             drop.classList.remove("open");
             drop.scrollTop = 0;
+            drop.style.left = "";
+            drop.style.right = "";
+            drop.style.maxHeight = "";
+            drop.style.removeProperty("--drop-top");
           }
         });
-        buttons.forEach(function (btn) {
-          if (btn.getAttribute("data-menu") !== exceptId) {
+
+        var allBtns = root.querySelectorAll(".polmax-cat-btn");
+        allBtns.forEach(function (btn) {
+          var targetMenu = btn.getAttribute("data-menu");
+          if (!exceptId || targetMenu !== exceptId) {
             btn.classList.remove("open");
           }
         });
@@ -928,7 +946,7 @@
         syncModeButtons(isDrawer);
         closeAllDropdowns(null);
         toggleDrawer(false);
-        updateDropdownTop();
+        updateDropdownLayout();
         try {
           localStorage.setItem(storageKey, isDrawer ? "drawer" : "tiles");
         } catch (err) {}
@@ -989,20 +1007,36 @@
           var btn = e.target.closest ? e.target.closest(".polmax-cat-btn") : null;
           if (btn && currentRoot.contains(btn)) {
             e.preventDefault();
-            updateDropdownTop();
             var catTargetId = btn.getAttribute("data-menu");
             var drop = document.getElementById(catTargetId);
             if (!drop) return;
 
             var willOpen = !drop.classList.contains("open");
-            closeAllDropdowns(willOpen ? catTargetId : null);
+            // Zawsze najpierw zamknij wszystkie inne rozwijane podmenu
+            currentRoot.querySelectorAll(".polmax-dropdown").forEach(function (d) {
+              if (d.id !== catTargetId) {
+                d.classList.remove("open");
+                d.scrollTop = 0;
+                d.style.left = "";
+                d.style.right = "";
+                d.style.maxHeight = "";
+                d.style.removeProperty("--drop-top");
+              }
+            });
+            currentRoot.querySelectorAll(".polmax-cat-btn").forEach(function (b) {
+              if (b !== btn) {
+                b.classList.remove("open");
+              }
+            });
+
             drop.classList.toggle("open", willOpen);
             btn.classList.toggle("open", willOpen);
             if (willOpen) {
               drop.scrollTop = 0;
+              fitDropdownToViewport(drop);
               var firstLink = drop.querySelector("a");
               if (firstLink) {
-                firstLink.focus();
+                firstLink.focus({ preventScroll: true });
               }
             }
             return;
@@ -1014,16 +1048,23 @@
           }
         }, true);
 
-        document.addEventListener("focusin", function (e) {
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            closeAllDropdowns(null);
+            toggleDrawer(false);
+          }
+        });
+
+        window.addEventListener("scroll", function () {
           var currentRoot = document.getElementById("polmaxMenuRoot");
           if (!currentRoot) return;
-          var link = e.target.closest ? e.target.closest(".polmax-dropdown a, .polmax-drawer a") : null;
-          if (link && currentRoot.contains(link)) {
-            link.scrollIntoView({ block: "nearest", behavior: "auto" });
+          var openDrops = currentRoot.querySelectorAll(".polmax-dropdown.open");
+          if (openDrops.length > 0) {
+            closeAllDropdowns(null);
           }
-        }, true);
+        }, { passive: true });
 
-        window.addEventListener("resize", updateDropdownTop);
+        window.addEventListener("resize", updateDropdownLayout);
       }
     };
 
