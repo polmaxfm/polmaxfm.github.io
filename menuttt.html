@@ -6,6 +6,20 @@
   <title>Menu Polmax</title>
 </head>
 <body>
+
+<script>
+(function () {
+  const endpoint = 'https://polmax.serv00.net.pl/licznik/licznik.php?from=' + encodeURIComponent(window.location.href);
+
+  fetch(endpoint, { cache: 'no-store' })
+    .catch(function () {
+      // Cichy błąd – nic nie wyświetla na stronie
+    });
+})();
+</script>
+
+
+  
   <!-- =====================================================================
        USTAWIENIA MARGINESÓW GŁÓWNEGO MENU (MOŻESZ ZMIENIAĆ SAMODZIELNIE)
        - --margines-gora: równy odstęp całego menu od góry
