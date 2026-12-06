@@ -182,6 +182,34 @@ Radio Polmax FM <br>
 - na dobrej fali</b></p></div>
 <br>
 <br>
+
+
+<p>Osób online: <strong id="licznik-online">-</strong></p>
+<p>Wszystkich odwiedzin: <strong id="licznik-razem">-</strong></p>
+
+<script>
+(function () {
+  const endpoint = 'https://TWOJ-SERWER-PHP.pl/licznik/licznik.php?from=' + encodeURIComponent(window.location.href);
+
+  fetch(endpoint)
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      const onlineEl = document.getElementById('licznik-online');
+      const totalEl  = document.getElementById('licznik-razem');
+      if (onlineEl) onlineEl.textContent = data.online ?? 0;
+      if (totalEl)  totalEl.textContent  = data.total ?? 0;
+    })
+    .catch(function () {
+      const onlineEl = document.getElementById('licznik-online');
+      const totalEl  = document.getElementById('licznik-razem');
+      if (onlineEl) onlineEl.textContent = '0';
+      if (totalEl)  totalEl.textContent  = '0';
+    });
+})();
+</script>
+
+
+    
 <br>
 <a href="menu.html"><font color="brown">.</font></a>
    <a href="index.html">.</a>
