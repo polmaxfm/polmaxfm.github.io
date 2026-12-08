@@ -103,16 +103,10 @@ https://s1.slotex.pl:7926
 
 
 
-#EXTINF:-1,Radio Max
-https://radio.radiomax.pl:8000/radio.mp3
 #EXTINF:-1,DiscoParty.pl - Kanal Disco
 http://s1.discoparty.pl:7432
 #EXTINF:-1,Portal Disco Polo - MediaDisco.pl
 http://s1.discoparty.pl:7432
-#EXTINF:-1,Radio Polo.net
-http://radiopolo.net:8000/
-#EXTINF:-1,radio polo.net KANAL MUZYKA HITY (128kbps, STEREO, MP3)
-http://radiopolo.net:9000/
 #EXTINF:-1,Radio AM Andrychów
 http://s1.slotex.pl:7424/stream
 #EXTINF:-1,Radio Lipsko
