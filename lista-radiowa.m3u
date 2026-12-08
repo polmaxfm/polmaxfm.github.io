@@ -85,13 +85,13 @@ http://mpc2.mediacp.eu/stream/radioryn/stream
 #EXTINF:-1,Lokalne Radio Ryn
 http://cmr-hosting.com:8050/;
 #EXTINF:-1,Śląskie Radio
-http://stream10.hosterion.pl:8066/stream
+https://stream10.hosterion.pl:8066/stream
 #EXTINF:-1,RADIO BERCIK SILESIA
-http://s3.slotex.pl:7770/stream/1/?sid=1
+https://s3.slotex.pl:7770/stream/1/?sid=1
 #EXTINF:-1,Slonsky Radio
-http://stream.slonskyradio.eu
+https://stream.slonskyradio.eu
 #EXTINF:-1,Śląskie Radio Hit Mix
-http://s1.slotex.pl:7294/stream
+https://s1.slotex.pl:7294/stream
 #EXTINF:-1,Radio Wesole Slonzoki
 http://s1.radiohost.pl:8126
 #EXTINF:-1,Silesia.de
