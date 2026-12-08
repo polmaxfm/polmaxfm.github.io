@@ -74,7 +74,7 @@ http://91.121.118.99:8032/stream2
 #EXTINF:-1,Radio Śląsk
 http://s1.slotex.pl:7022/graj.mp3
 #EXTINF:-1,Radio Hit Włocławek
-https://radio.polmax.serv00.net/radio-proxy/stream.php?stacja=hit-wloclawek
+http://46.170.199.85:8000
 
 
 
