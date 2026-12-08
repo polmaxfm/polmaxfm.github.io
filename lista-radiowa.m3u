@@ -40,8 +40,6 @@ https://ssl-1.radiotvrepublika.pl:12698/stream
 
 #EXTINF:-1,VOX FM
 https://ic2.smcdn.pl/3990-1.aac
-#EXTINF:-1,Vox Fm (zapasowy stream)
-https://stream.zeno.fm/f83dizsogzbvv
 #EXTINF:-1,Discoradio DAB +
 http://stream.rcs.revma.com/cvswvmyewzzuv
 #EXTINF:-1,Radio Fest
