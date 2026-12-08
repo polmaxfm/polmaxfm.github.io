@@ -70,8 +70,16 @@ http://schlager-high.rautemusik.fm
 http://best-of-schlager-high.rautemusik.fm
 #EXTINF:-1,Italia Dance Music
 http://91.121.118.99:8032/stream2
-#EXTINF:-1,Master FM [18+]
-http://stream.zeno.fm/q37k7094p48uv
+
+
+
+#EXTINF:-1,Radio Śląsk
+https://radio.polmax.serv00.net/radio-proxy/stream.php?stacja=radio-slask
+#EXTINF:-1,Radio Hit Włocławek
+https://radio.polmax.serv00.net/radio-proxy/stream.php?stacja=hit-wloclawek
+
+
+
 
 
 #EXTINF:-1,Radio HIT Włocławek
