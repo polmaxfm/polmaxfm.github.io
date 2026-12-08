@@ -82,16 +82,12 @@ https://radio.polmax.serv00.net/radio-proxy/stream.php?stacja=hit-wloclawek
 
 
 
-#EXTINF:-1,Radio HIT Włocławek
-http://46.170.199.85:8000/;
 #EXTINF:-1,Radio Gmina Ryn
 http://mpc2.mediacp.eu/stream/radioryn/stream
 #EXTINF:-1,Lokalne Radio Ryn
 http://cmr-hosting.com:8050/;
 #EXTINF:-1,Śląskie Radio
 http://stream10.hosterion.pl:8066/stream
-#EXTINF:-1,Radio Śląsk
-http://s1.slotex.pl:7022/
 #EXTINF:-1,RADIO BERCIK SILESIA
 http://s3.slotex.pl:7770/stream/1/?sid=1
 #EXTINF:-1,Slonsky Radio
