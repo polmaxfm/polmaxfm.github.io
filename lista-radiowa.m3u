@@ -100,8 +100,8 @@ https://s1.slotex.pl:7350
 https://s3.slotex.pl:7136/stream
 #EXTINF:-1,RADIO SILESIA 96.2 FM (Radio Silesia 96.2 FM)
 https://s1.slotex.pl:7926
-#EXTINF:-1,Radio Sympatyk
-http://radio.admin-marcin.pl:8020
+
+
 
 #EXTINF:-1,Radio Max
 https://radio.radiomax.pl:8000/radio.mp3
