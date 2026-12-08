@@ -1,0 +1,587 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odtwarzacz radiowy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 20px 16px 205px 16px;
+      background: linear-gradient(135deg, #240b36 0%, #0d2b52 50%, #0a424a 100%);
+      color: #ffffff;
+      min-height: 100vh;
+    }
+    .kontener-listy {
+      max-width: 780px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(35, 18, 66, 0.88) 0%, rgba(16, 36, 68, 0.92) 100%);
+      border: 2px solid rgba(255, 126, 179, 0.35);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    .naglowek-listy {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .naglowek-listy h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      background: linear-gradient(90deg, #ff7eb3, #ffd166, #4cc9f0, #72efdd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .status-listy {
+      font-size: 0.9rem;
+      color: #ffe699;
+      background: linear-gradient(90deg, rgba(255, 77, 141, 0.25), rgba(58, 134, 255, 0.25));
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Pasek wyszukiwania po nazwie */
+    .wyszukiwarka-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(255, 126, 179, 0.14), rgba(76, 201, 240, 0.14));
+      border: 1px solid rgba(114, 239, 221, 0.35);
+    }
+    .wyszukiwarka-box input {
+      flex: 1 1 220px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #72efdd;
+      background: rgba(12, 22, 48, 0.9);
+      color: #ffffff;
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .wyszukiwarka-box input:focus {
+      border-color: #ffd166;
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.25);
+    }
+    .btn-wyczysc {
+      padding: 9px 14px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff7eb3, #ff5e7e);
+      color: #ffffff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-wyczysc:hover {
+      filter: brightness(1.08);
+    }
+
+    .lista-stacji {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .element-stacji {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 7px;
+      border-radius: 11px;
+      cursor: pointer;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(76, 201, 240, 0.06));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .element-stacji:hover {
+      background: linear-gradient(90deg, rgba(255, 126, 179, 0.22), rgba(76, 201, 240, 0.22));
+      border-color: #72efdd;
+      transform: translateX(3px);
+    }
+    .element-stacji.aktywna {
+      background: linear-gradient(90deg, #ff4d8d, #7209b7, #3a86ff);
+      border-color: #ffd166;
+      font-weight: bold;
+      box-shadow: 0 5px 18px rgba(114, 9, 183, 0.5);
+    }
+    .nr-odznaka {
+      display: inline-block;
+      min-width: 36px;
+      text-align: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ffd166, #ff9966);
+      color: #1c1033;
+      font-weight: bold;
+      font-size: 0.88rem;
+    }
+    .nazwa-w-liscie {
+      flex: 1;
+      font-size: 1rem;
+    }
+
+    /* Dolny pasek odtwarzacza przyklejony na stałe */
+    .dolny-odtwarzacz {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 999;
+      background: linear-gradient(90deg, #3a0ca3 0%, #142850 48%, #0d4b59 100%);
+      border-top: 3px solid #ffd166;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.65);
+      padding: 10px 16px 12px 16px;
+    }
+    .wnetrze-odtwarzacza {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+    .info-nad-przyciskami {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .nazwa-radia {
+      font-size: 1.12rem;
+      font-weight: bold;
+      color: #ffd166;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+    .audycja-info {
+      font-size: 0.98rem;
+      color: #72efdd;
+      font-weight: 600;
+    }
+    .rzad-przyciskow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .btn-nav {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(135deg, #ff4d8d, #ff9966);
+      box-shadow: 0 3px 12px rgba(255, 77, 141, 0.4);
+    }
+    .btn-nav:hover {
+      filter: brightness(1.08);
+    }
+    .panel-numeru {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(9, 17, 38, 0.55);
+      border: 1px solid rgba(76, 201, 240, 0.45);
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .panel-numeru label {
+      font-size: 0.9rem;
+      color: #ffe699;
+      font-weight: 600;
+    }
+    .panel-numeru input {
+      width: 74px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      border: 1px solid #4cc9f0;
+      background: rgba(12, 22, 48, 0.92);
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+    .btn-idz {
+      padding: 6px 13px;
+      border: none;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #00f5d4, #00bbf9);
+      color: #071324;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-idz:hover {
+      filter: brightness(1.07);
+    }
+    .bufor-pilota {
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .bufor-pilota:empty {
+      display: none;
+    }
+    audio {
+      width: 100%;
+      height: 36px;
+      display: block;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="kontener-listy">
+    <div class="naglowek-listy">
+      <h1>Stacje radiowe</h1>
+      <div class="status-listy" id="statusListy">Wczytywanie playlisty...</div>
+    </div>
+
+    <div class="wyszukiwarka-box">
+      <input type="text" id="szukajInput" placeholder="Szukaj po nazwie stacji (np. Śląsk, Hit, Rock)..." autocomplete="off">
+      <button type="button" class="btn-wyczysc" id="btnWyczyscSzukaj">Wyczyść</button>
+    </div>
+
+    <ul class="lista-stacji" id="listaStacji"></ul>
+  </div>
+
+  <div class="dolny-odtwarzacz" id="dolnyOdtwarzacz">
+    <div class="wnetrze-odtwarzacza">
+      <div class="info-nad-przyciskami">
+        <div class="nazwa-radia" id="nazwaRadia">Wybierz stację lub wpisz numer</div>
+        <div class="audycja-info" id="audycjaInfo">Audycja / utwór: —</div>
+      </div>
+
+      <div class="rzad-przyciskow">
+        <button type="button" class="btn-nav" id="btnPoprzednia" title="Poprzednia stacja">◀ Poprzednia</button>
+        <button type="button" class="btn-nav" id="btnNastepna" title="Następna stacja">Następna ▶</button>
+
+        <div class="panel-numeru">
+          <label for="nrStacjiInput">Nr:</label>
+          <input type="number" id="nrStacjiInput" min="1" placeholder="1">
+          <button type="button" class="btn-idz" id="btnWlaczNumer">Włącz</button>
+        </div>
+
+        <span class="bufor-pilota" id="buforPilota"></span>
+      </div>
+
+      <audio id="audioPlayer" controls preload="none"></audio>
+    </div>
+  </div>
+
+  <script>
+    const M3U_URL = "https://polmaxfm.github.io/lista-radiowa.m3u";
+    const META_ENDPOINT = "/radio-proxy/meta.php";
+    const INTERWAL_META_MS = 20000;
+    const CZAS_WPISU_PILOTEM_MS = 950;
+
+    const audioEl = document.getElementById("audioPlayer");
+    const nazwaRadiaEl = document.getElementById("nazwaRadia");
+    const audycjaInfoEl = document.getElementById("audycjaInfo");
+    const btnPoprzedniaEl = document.getElementById("btnPoprzednia");
+    const btnNastepnaEl = document.getElementById("btnNastepna");
+    const nrStacjiInputEl = document.getElementById("nrStacjiInput");
+    const btnWlaczNumerEl = document.getElementById("btnWlaczNumer");
+    const szukajInputEl = document.getElementById("szukajInput");
+    const btnWyczyscSzukajEl = document.getElementById("btnWyczyscSzukaj");
+    const buforPilotaEl = document.getElementById("buforPilota");
+    const statusListyEl = document.getElementById("statusListy");
+    const listaStacjiEl = document.getElementById("listaStacji");
+
+    let stacje = [];
+    let aktualnyIndeks = -1;
+    let metaTimer = null;
+    let pilotBufor = "";
+    let pilotTimer = null;
+
+    function parsujM3U(tekst) {
+      const linie = tekst.split(/\r?\n/);
+      const wynik = [];
+      let biezacaNazwa = "";
+
+      for (const surowaLinia of linie) {
+        const linia = surowaLinia.trim();
+        if (!linia) continue;
+
+        if (linia.startsWith("#EXTINF:")) {
+          const przecinek = linia.indexOf(",");
+          biezacaNazwa = przecinek !== -1 ? linia.slice(przecinek + 1).trim() : "";
+        } else if (!linia.startsWith("#")) {
+          const nazwa = biezacaNazwa || `Stacja ${wynik.length + 1}`;
+          wynik.push({ nazwa, url: linia });
+          biezacaNazwa = "";
+        }
+      }
+      return wynik;
+    }
+
+    function zbudujUrlMeta(streamUrl) {
+      try {
+        const parsed = new URL(streamUrl, window.location.href);
+        const kluczStacji = parsed.searchParams.get("stacja");
+        if (kluczStacji) {
+          return `${META_ENDPOINT}?stacja=${encodeURIComponent(kluczStacji)}`;
+        }
+      } catch (e) {}
+
+      return `${META_ENDPOINT}?url=${encodeURIComponent(streamUrl)}`;
+    }
+
+    async function odswiezMeta() {
+      if (aktualnyIndeks < 0 || !stacje[aktualnyIndeks]) {
+        audycjaInfoEl.textContent = "Audycja / utwór: —";
+        return;
+      }
+
+      const stacja = stacje[aktualnyIndeks];
+      const metaUrl = zbudujUrlMeta(stacja.url);
+
+      try {
+        const resp = await fetch(metaUrl, { cache: "no-store" });
+        if (!resp.ok) {
+          audycjaInfoEl.textContent = "Audycja / utwór: brak danych";
+          return;
+        }
+        const data = await resp.json();
+        if (data && data.ok && data.title) {
+          audycjaInfoEl.textContent = `Audycja / utwór: ${data.title}`;
+        } else {
+          audycjaInfoEl.textContent = "Audycja / utwór: brak danych";
+        }
+      } catch (e) {
+        audycjaInfoEl.textContent = "Audycja / utwór: brak danych";
+      }
+    }
+
+    function zaznaczAktywnaStacje() {
+      const elementy = listaStacjiEl.querySelectorAll(".element-stacji");
+      elementy.forEach((el) => {
+        const idx = Number(el.dataset.indeks);
+        const aktywna = idx === aktualnyIndeks;
+        el.classList.toggle("aktywna", aktywna);
+        if (aktywna) {
+          el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      });
+    }
+
+    function wlaczStacje(indeks) {
+      if (!stacje.length) return;
+      const dlugosc = stacje.length;
+      const docelowy = ((indeks % dlugosc) + dlugosc) % dlugosc;
+
+      aktualnyIndeks = docelowy;
+      const stacja = stacje[docelowy];
+
+      nazwaRadiaEl.textContent = `${docelowy + 1}. ${stacja.nazwa}`;
+      audycjaInfoEl.textContent = "Audycja / utwór: sprawdzanie...";
+      nrStacjiInputEl.value = String(docelowy + 1);
+
+      audioEl.src = stacja.url;
+      audioEl.play().catch(() => {});
+
+      zaznaczAktywnaStacje();
+      odswiezMeta();
+
+      if (metaTimer) clearInterval(metaTimer);
+      metaTimer = setInterval(odswiezMeta, INTERWAL_META_MS);
+    }
+
+    function nastepnaStacja() {
+      if (!stacje.length) return;
+      wlaczStacje(aktualnyIndeks < 0 ? 0 : aktualnyIndeks + 1);
+    }
+
+    function poprzedniaStacja() {
+      if (!stacje.length) return;
+      wlaczStacje(aktualnyIndeks < 0 ? stacje.length - 1 : aktualnyIndeks - 1);
+    }
+
+    function przejdzDoNumeru(numer) {
+      const num = parseInt(numer, 10);
+      if (Number.isNaN(num) || num < 1 || num > stacje.length) {
+        statusListyEl.textContent = `Podaj numer od 1 do ${stacje.length}`;
+        return;
+      }
+      aktualizujStatusListy();
+      wlaczStacje(num - 1);
+    }
+
+    function aktualizujStatusListy(widocznych = stacje.length) {
+      const fraza = szukajInputEl.value.trim();
+      if (fraza) {
+        statusListyEl.textContent = `Znaleziono: ${widocznych} z ${stacje.length}`;
+      } else {
+        statusListyEl.textContent = `Stacji na liście: ${stacje.length}`;
+      }
+    }
+
+    function renderujListe() {
+      const fraza = szukajInputEl.value.trim().toLowerCase();
+      listaStacjiEl.innerHTML = "";
+
+      const dopasowane = stacje
+        .map((stacja, idx) => ({ stacja, idx }))
+        .filter(({ stacja }) => !fraza || stacja.nazwa.toLowerCase().includes(fraza));
+
+      dopasowane.forEach(({ stacja, idx }) => {
+        const li = document.createElement("li");
+        li.className = "element-stacji" + (idx === aktualnyIndeks ? " aktywna" : "");
+        li.dataset.indeks = String(idx);
+
+        const odznaka = document.createElement("span");
+        odznaka.className = "nr-odznaka";
+        odznaka.textContent = String(idx + 1);
+
+        const nazwaSpan = document.createElement("span");
+        nazwaSpan.className = "nazwa-w-liscie";
+        nazwaSpan.textContent = stacja.nazwa;
+
+        li.appendChild(odznaka);
+        li.appendChild(nazwaSpan);
+        li.addEventListener("click", () => wlaczStacje(idx));
+        listaStacjiEl.appendChild(li);
+      });
+
+      if (!dopasowane.length && stacje.length) {
+        const pusty = document.createElement("li");
+        pusty.className = "element-stacji";
+        pusty.style.cursor = "default";
+        pusty.textContent = "Brak stacji pasujących do wpisanej nazwy.";
+        listaStacjiEl.appendChild(pusty);
+      }
+
+      aktualizujStatusListy(dopasowane.length);
+    }
+
+    szukajInputEl.addEventListener("input", renderujListe);
+
+    btnWyczyscSzukajEl.addEventListener("click", () => {
+      szukajInputEl.value = "";
+      renderujListe();
+      szukajInputEl.focus();
+    });
+
+    btnPoprzedniaEl.addEventListener("click", poprzedniaStacja);
+    btnNastepnaEl.addEventListener("click", nastepnaStacja);
+
+    btnWlaczNumerEl.addEventListener("click", () => {
+      przejdzDoNumeru(nrStacjiInputEl.value);
+    });
+
+    nrStacjiInputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        przejdzDoNumeru(nrStacjiInputEl.value);
+      }
+    });
+
+    // Obsługa pilota TV oraz klawiatury: cyfry + kanały / strzałki (następna / poprzednia)
+    document.addEventListener("keydown", (e) => {
+      const aktywny = document.activeElement;
+      const wPoluTekstowym = aktywny && (aktywny.tagName === "INPUT" || aktywny.tagName === "TEXTAREA");
+      if (wPoluTekstowym) return;
+
+      const klawisz = e.key;
+      const kod = e.code || "";
+
+      const isNext =
+        klawisz === "ChannelUp" ||
+        kod === "ChannelUp" ||
+        klawisz === "MediaTrackNext" ||
+        kod === "MediaTrackNext" ||
+        klawisz === "ArrowUp" ||
+        kod === "ArrowUp" ||
+        klawisz === "ArrowRight" ||
+        kod === "ArrowRight" ||
+        klawisz === "PageUp" ||
+        kod === "PageUp" ||
+        klawisz === "n" ||
+        klawisz === "N";
+
+      const isPrev =
+        klawisz === "ChannelDown" ||
+        kod === "ChannelDown" ||
+        klawisz === "MediaTrackPrevious" ||
+        kod === "MediaTrackPrevious" ||
+        klawisz === "ArrowDown" ||
+        kod === "ArrowDown" ||
+        klawisz === "ArrowLeft" ||
+        kod === "ArrowLeft" ||
+        klawisz === "PageDown" ||
+        kod === "PageDown" ||
+        klawisz === "p" ||
+        klawisz === "P";
+
+      if (isNext) {
+        e.preventDefault();
+        nastepnaStacja();
+        return;
+      }
+
+      if (isPrev) {
+        e.preventDefault();
+        poprzedniaStacja();
+        return;
+      }
+
+      let cyfra = null;
+      if (/^[0-9]$/.test(klawisz)) {
+        cyfra = klawisz;
+      } else if (/^Digit[0-9]$/.test(kod)) {
+        cyfra = kod.replace("Digit", "");
+      } else if (/^Numpad[0-9]$/.test(kod)) {
+        cyfra = kod.replace("Numpad", "");
+      }
+
+      if (cyfra !== null) {
+        pilotBufor += cyfra;
+        buforPilotaEl.textContent = `Nr z pilota: ${pilotBufor}`;
+
+        if (pilotTimer) clearTimeout(pilotTimer);
+        pilotTimer = setTimeout(() => {
+          const wpisanyNumer = pilotBufor;
+          pilotBufor = "";
+          buforPilotaEl.textContent = "";
+          przejdzDoNumeru(wpisanyNumer);
+        }, CZAS_WPISU_PILOTEM_MS);
+      }
+    });
+
+    async function wczytajPlayliste() {
+      try {
+        const resp = await fetch(M3U_URL, { cache: "no-store" });
+        if (!resp.ok) {
+          statusListyEl.textContent = "Nie udało się wczytać pliku .m3u";
+          return;
+        }
+        const tekst = await resp.text();
+        stacje = parsujM3U(tekst);
+
+        if (!stacje.length) {
+          statusListyEl.textContent = "Brak stacji w pliku .m3u";
+          return;
+        }
+
+        renderujListe();
+      } catch (e) {
+        statusListyEl.textContent = "Błąd wczytywania listy .m3u";
+      }
+    }
+
+    wczytajPlayliste();
+  </script>
+</body>
+</html>
