@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
@@ -110,6 +110,11 @@
       background: linear-gradient(90deg, rgba(255, 126, 179, 0.22), rgba(76, 201, 240, 0.22));
       border-color: #72efdd;
       transform: translateX(3px);
+    }
+    .element-stacji.fokus-listy {
+      border-color: #ffd166;
+      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.45);
+      background: linear-gradient(90deg, rgba(255, 209, 102, 0.18), rgba(76, 201, 240, 0.18));
     }
     .element-stacji.aktywna {
       background: linear-gradient(90deg, #ff4d8d, #7209b7, #3a86ff);
@@ -281,9 +286,16 @@
     </div>
   </div>
 
+
+
+
+
+
+  
+
   <script>
     const M3U_URL = "https://polmaxfm.github.io/lista-radiowa.m3u";
-    const META_ENDPOINT = "htps://radio.polmax.serv00.net/radio-proxy/meta.php";
+    const META_ENDPOINT = "https://radio.polmax.serv00.net/radio-proxy/meta.php";
     const INTERWAL_META_MS = 20000;
     const CZAS_WPISU_PILOTEM_MS = 950;
 
@@ -302,6 +314,7 @@
 
     let stacje = [];
     let aktualnyIndeks = -1;
+    let fokusListyIndeks = -1; // pozycja podświetlona strzałkami przy przeglądaniu listy
     let metaTimer = null;
     let pilotBufor = "";
     let pilotTimer = null;
@@ -365,13 +378,13 @@
       }
     }
 
-    function zaznaczAktywnaStacje() {
-      const elementy = listaStacjiEl.querySelectorAll(".element-stacji");
+    function odswiezKlasyListy(przewinDoFokusu = false) {
+      const elementy = listaStacjiEl.querySelectorAll(".element-stacji[data-indeks]");
       elementy.forEach((el) => {
         const idx = Number(el.dataset.indeks);
-        const aktywna = idx === aktualnyIndeks;
-        el.classList.toggle("aktywna", aktywna);
-        if (aktywna) {
+        el.classList.toggle("aktywna", idx === aktualnyIndeks);
+        el.classList.toggle("fokus-listy", idx === fokusListyIndeks);
+        if (przewinDoFokusu && idx === fokusListyIndeks) {
           el.scrollIntoView({ block: "nearest", behavior: "smooth" });
         }
       });
@@ -383,6 +396,7 @@
       const docelowy = ((indeks % dlugosc) + dlugosc) % dlugosc;
 
       aktualnyIndeks = docelowy;
+      fokusListyIndeks = docelowy;
       const stacja = stacje[docelowy];
 
       nazwaRadiaEl.textContent = `${docelowy + 1}. ${stacja.nazwa}`;
@@ -392,11 +406,28 @@
       audioEl.src = stacja.url;
       audioEl.play().catch(() => {});
 
-      zaznaczAktywnaStacje();
+      odswiezKlasyListy(false);
       odswiezMeta();
 
       if (metaTimer) clearInterval(metaTimer);
       metaTimer = setInterval(odswiezMeta, INTERWAL_META_MS);
+    }
+
+    function przesunFokusPoLiscie(kierunek) {
+      const widoczneIdx = Array.from(listaStacjiEl.querySelectorAll(".element-stacji[data-indeks]"))
+        .map((el) => Number(el.dataset.indeks));
+
+      if (!widoczneIdx.length) return;
+
+      let pos = widoczneIdx.indexOf(fokusListyIndeks);
+      if (pos === -1) {
+        pos = kierunek > 0 ? 0 : widoczneIdx.length - 1;
+      } else {
+        pos = (pos + kierunek + widoczneIdx.length) % widoczneIdx.length;
+      }
+
+      fokusListyIndeks = widoczneIdx[pos];
+      odswiezKlasyListy(true);
     }
 
     function nastepnaStacja() {
@@ -438,7 +469,10 @@
 
       dopasowane.forEach(({ stacja, idx }) => {
         const li = document.createElement("li");
-        li.className = "element-stacji" + (idx === aktualnyIndeks ? " aktywna" : "");
+        li.className =
+          "element-stacji" +
+          (idx === aktualnyIndeks ? " aktywna" : "") +
+          (idx === fokusListyIndeks ? " fokus-listy" : "");
         li.dataset.indeks = String(idx);
 
         const odznaka = document.createElement("span");
@@ -451,7 +485,10 @@
 
         li.appendChild(odznaka);
         li.appendChild(nazwaSpan);
-        li.addEventListener("click", () => wlaczStacje(idx));
+        li.addEventListener("click", () => {
+          fokusListyIndeks = idx;
+          wlaczStacje(idx);
+        });
         listaStacjiEl.appendChild(li);
       });
 
@@ -488,7 +525,11 @@
       }
     });
 
-    // Obsługa pilota TV oraz klawiatury: cyfry + kanały / strzałki (następna / poprzednia)
+    // Obsługa pilota TV / klawiatury:
+    // - P+ / P- / klawisze kanałów i mediów: zmiana stacji (następna / poprzednia)
+    // - Strzałki góra / dół: przewijanie / przesuwanie zaznaczenia po liście bez zmiany stacji
+    // - Enter (OK): włączenie zaznaczonej strzałkami stacji
+    // - Cyfry 0-9: wpisywanie numeru stacji
     document.addEventListener("keydown", (e) => {
       const aktywny = document.activeElement;
       const wPoluTekstowym = aktywny && (aktywny.tagName === "INPUT" || aktywny.tagName === "TEXTAREA");
@@ -497,46 +538,62 @@
       const klawisz = e.key;
       const kod = e.code || "";
 
-      const isNext =
+      // Przełączanie stacji wyłącznie przyciskami kanałów / mediów / stron / N-P
+      const isNextChannel =
         klawisz === "ChannelUp" ||
         kod === "ChannelUp" ||
         klawisz === "MediaTrackNext" ||
         kod === "MediaTrackNext" ||
-        klawisz === "ArrowUp" ||
-        kod === "ArrowUp" ||
-        klawisz === "ArrowRight" ||
-        kod === "ArrowRight" ||
         klawisz === "PageUp" ||
         kod === "PageUp" ||
         klawisz === "n" ||
         klawisz === "N";
 
-      const isPrev =
+      const isPrevChannel =
         klawisz === "ChannelDown" ||
         kod === "ChannelDown" ||
         klawisz === "MediaTrackPrevious" ||
         kod === "MediaTrackPrevious" ||
-        klawisz === "ArrowDown" ||
-        kod === "ArrowDown" ||
-        klawisz === "ArrowLeft" ||
-        kod === "ArrowLeft" ||
         klawisz === "PageDown" ||
         kod === "PageDown" ||
         klawisz === "p" ||
         klawisz === "P";
 
-      if (isNext) {
+      if (isNextChannel) {
         e.preventDefault();
         nastepnaStacja();
         return;
       }
 
-      if (isPrev) {
+      if (isPrevChannel) {
         e.preventDefault();
         poprzedniaStacja();
         return;
       }
 
+      // Strzałki przewijają listę / przesuwają żółtą ramkę bez zmiany grającej stacji
+      if (klawisz === "ArrowDown" || kod === "ArrowDown") {
+        e.preventDefault();
+        przesunFokusPoLiscie(1);
+        return;
+      }
+
+      if (klawisz === "ArrowUp" || kod === "ArrowUp") {
+        e.preventDefault();
+        przesunFokusPoLiscie(-1);
+        return;
+      }
+
+      // OK / Enter na pilocie włącza stację podświetloną strzałkami na liście
+      if (klawisz === "Enter" || kod === "Enter" || kod === "NumpadEnter") {
+        if (fokusListyIndeks >= 0 && fokusListyIndeks < stacje.length) {
+          e.preventDefault();
+          wlaczStacje(fokusListyIndeks);
+        }
+        return;
+      }
+
+      // Wpisywanie numerów cyframi 0-9
       let cyfra = null;
       if (/^[0-9]$/.test(klawisz)) {
         cyfra = klawisz;
