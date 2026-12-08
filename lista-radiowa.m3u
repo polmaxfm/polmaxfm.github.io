@@ -59,13 +59,13 @@ https://stream0.radio90.pl:8001/alex
 #EXTINF:-1,Technobase FM
 https://listen.technobase.fm/tunein-aac-hd
 #EXTINF:-1,Raute Musik Club
-http://club-high.rautemusik.fm
+https://club-high.rautemusik.fm
 #EXTINF:-1,Raute Musik
-http://club-high.rautemusik.fm/
+https://club-high.rautemusik.fm/
 #EXTINF:-1,Schlager Raute FM
-http://schlager-high.rautemusik.fm
+https://schlager-high.rautemusik.fm
 #EXTINF:-1,best-of-schlager Raute FM
-http://best-of-schlager-high.rautemusik.fm
+https://best-of-schlager-high.rautemusik.fm
 #EXTINF:-1,Italia Dance Music
 http://91.121.118.99:8032/stream2
 
