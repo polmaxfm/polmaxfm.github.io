@@ -108,9 +108,9 @@ http://s1.discoparty.pl:7432
 #EXTINF:-1,Portal Disco Polo - MediaDisco.pl
 http://s1.discoparty.pl:7432
 #EXTINF:-1,Radio AM Andrychów
-http://s1.slotex.pl:7424/stream
+https://s1.slotex.pl:7424/stream
 #EXTINF:-1,Radio Lipsko
-http://s1.slotex.pl:7298
+https://s1.slotex.pl:7298
 
 
 #EXTINF:-1, RadioFtb.net - Kanal Disco
