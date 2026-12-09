@@ -388,11 +388,14 @@
     .bufor-pilota:empty {
       display: none;
     }
-    audio {
+    audio.odtwarzacz-slot {
       width: 100%;
       height: 34px;
       display: block;
       border-radius: 8px;
+    }
+    audio.odtwarzacz-slot.ukryty-slot {
+      display: none;
     }
 
     @media (max-width: 520px) {
@@ -458,7 +461,8 @@
         <span class="bufor-pilota" id="buforPilota"></span>
       </div>
 
-      <audio id="audioPlayer" controls preload="none"></audio>
+      <audio id="audioPlayerA" class="odtwarzacz-slot" controls preload="none"></audio>
+      <audio id="audioPlayerB" class="odtwarzacz-slot ukryty-slot" controls preload="none"></audio>
     </div>
   </div>
 
@@ -472,14 +476,16 @@
       metaEndpoint: "https://radio.polmax.serv00.net/radio-skrypt/meta.php",
       interwalMetaMs: 20000,
       czasWpisuPilotemMs: 950,
-      opoznieniePrzytrzymaniaMs: 75
+      opoznieniePrzytrzymaniaMs: 75,
+      limitOczekiwaniaNaNowyStrumienMs: 10000
     };
 
     const IKONA_KOPIUJ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
     const IKONA_SKOPIOWANO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>';
     const IKONA_OTWORZ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm5 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>';
 
-    const audioEl = document.getElementById("audioPlayer");
+    const slotA = document.getElementById("audioPlayerA");
+    const slotB = document.getElementById("audioPlayerB");
     const nazwaRadiaEl = document.getElementById("nazwaRadia");
     const audycjaInfoEl = document.getElementById("audycjaInfo");
     const btnPoprzedniaEl = document.getElementById("btnPoprzednia");
@@ -506,6 +512,38 @@
     let pilotBufor = "";
     let pilotTimer = null;
     let ostatniKrokPilotaCzas = 0;
+
+    // Stan dwóch slotów audio, żeby stare radio grało aż do startu nowego (maks. 10 s)
+    let aktywnySlot = slotA;
+    let oczekujacySlot = null;
+    let oczekiwanieTimer = null;
+    let numerProbyPrzelaczenia = 0;
+
+    function zatrzymajSlot(slot) {
+      if (!slot) return;
+      try {
+        slot.pause();
+        slot.removeAttribute("src");
+        slot.load();
+      } catch (e) {}
+    }
+
+    function uaktywnijSlotWidoczny(slotDoPokazania, slotDoUkrycia) {
+      slotDoPokazania.classList.remove("ukryty-slot");
+      slotDoUkrycia.classList.add("ukryty-slot");
+      aktywnySlot = slotDoPokazania;
+    }
+
+    function anulujOczekiwanieNaNowyStrumien(zatrzymajOczekujacy = true) {
+      if (oczekiwanieTimer) {
+        clearTimeout(oczekiwanieTimer);
+        oczekiwanieTimer = null;
+      }
+      if (zatrzymajOczekujacy && oczekujacySlot) {
+        zatrzymajSlot(oczekujacySlot);
+        oczekujacySlot = null;
+      }
+    }
 
     async function pobierzPlaylisteNaDysk() {
       const nazwaPliku = KONFIGURACJA.nazwaPlikuM3U || "lista-radiowa.m3u";
@@ -695,6 +733,96 @@
       }
     }
 
+    function uruchomStrumienBezPrzerwy(url, nazwaWyswietlana) {
+      const idProby = ++numerProbyPrzelaczenia;
+      anulujOczekiwanieNaNowyStrumien(true);
+
+      const poprzedniSlot = aktywnySlot;
+      const czyPoprzedniGra =
+        poprzedniSlot &&
+        Boolean(poprzedniSlot.currentSrc || poprzedniSlot.src) &&
+        !poprzedniSlot.paused &&
+        !poprzedniSlot.ended;
+
+      // Jeśli nic wcześniej nie grało, startujemy bezpośrednio w aktywnym slocie
+      if (!czyPoprzedniGra) {
+        uaktywnijSlotWidoczny(poprzedniSlot, poprzedniSlot === slotA ? slotB : slotA);
+        poprzedniSlot.src = url;
+        poprzedniSlot.play().catch(() => {});
+        return;
+      }
+
+      // Wcześniejsze radio gra dalej przez maks. 10 s — nowy strumień odpalamy w drugim slocie w tle
+      const nowySlot = poprzedniSlot === slotA ? slotB : slotA;
+      oczekujacySlot = nowySlot;
+
+      let zakonczone = false;
+
+      const sprzatajNasluchy = () => {
+        nowySlot.removeEventListener("playing", onNowyZaczalGrac);
+        nowySlot.removeEventListener("error", onNowyBlad);
+        if (oczekiwanieTimer) {
+          clearTimeout(oczekiwanieTimer);
+          oczekiwanieTimer = null;
+        }
+      };
+
+      const przejmijOdtwarzanie = () => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        zakonczone = true;
+        sprzatajNasluchy();
+
+        zatrzymajSlot(poprzedniSlot);
+        oczekujacySlot = null;
+        uaktywnijSlotWidoczny(nowySlot, poprzedniSlot);
+        nazwaRadiaEl.textContent = nazwaWyswietlana;
+      };
+
+      const zakonczPoLimicie10s = () => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        zakonczone = true;
+        sprzatajNasluchy();
+
+        // Po 10 sekundach zatrzymujemy zarówno poprzedni strumień, jak i nieskuteczną próbę nowego
+        zatrzymajSlot(poprzedniSlot);
+        zatrzymajSlot(nowySlot);
+        oczekujacySlot = null;
+        uaktywnijSlotWidoczny(nowySlot, poprzedniSlot);
+        nazwaRadiaEl.textContent = `${nazwaWyswietlana} (brak odpowiedzi po 10 s — zatrzymano)`;
+        audycjaInfoEl.textContent = "Audycja / utwór: brak danych";
+      };
+
+      const onNowyZaczalGrac = () => {
+        przejmijOdtwarzanie();
+      };
+
+      const onNowyBlad = () => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        // Nie przerywamy od razu poprzedniej stacji — czekamy na koniec 10-sekundowego okna
+        zatrzymajSlot(nowySlot);
+        nazwaRadiaEl.textContent = `${nazwaWyswietlana} (błąd strumienia — czekam do 10 s...)`;
+      };
+
+      nowySlot.addEventListener("playing", onNowyZaczalGrac);
+      nowySlot.addEventListener("error", onNowyBlad);
+
+      oczekiwanieTimer = setTimeout(() => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        const czyNowyRealnieGra = !nowySlot.paused && !nowySlot.ended && nowySlot.readyState >= 2;
+        if (czyNowyRealnieGra) {
+          przejmijOdtwarzanie();
+        } else {
+          zakonczPoLimicie10s();
+        }
+      }, KONFIGURACJA.limitOczekiwaniaNaNowyStrumienMs);
+
+      nazwaRadiaEl.textContent = `${nazwaWyswietlana} (buforowanie...)`;
+      nowySlot.src = url;
+      nowySlot.play().catch(() => {
+        // Błąd przy .play() obsłuży zdarzenie error lub limit 10 s
+      });
+    }
+
     function wlaczStacje(indeks) {
       if (!stacje.length) return;
       const dlugosc = stacje.length;
@@ -703,8 +831,9 @@
       aktualnyIndeks = docelowy;
       fokusListyIndeks = docelowy;
       const stacja = stacje[docelowy];
+      const nazwaPelna = `${docelowy + 1}. ${stacja.nazwa}`;
 
-      nazwaRadiaEl.textContent = `${docelowy + 1}. ${stacja.nazwa}`;
+      nazwaRadiaEl.textContent = nazwaPelna;
       audycjaInfoEl.textContent = "Audycja / utwór: sprawdzanie...";
       nrStacjiInputEl.value = String(docelowy + 1);
 
@@ -712,8 +841,7 @@
       linkOtworzAktualnyEl.classList.remove("ukryty");
       linkOtworzAktualnyEl.href = stacja.url;
 
-      audioEl.src = stacja.url;
-      audioEl.play().catch(() => {});
+      uruchomStrumienBezPrzerwy(stacja.url, nazwaPelna);
 
       odswiezKlasyListy(true);
       odswiezMeta();
