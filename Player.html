@@ -715,7 +715,7 @@
       audioEl.src = stacja.url;
       audioEl.play().catch(() => {});
 
-      odswiezKlasyListy(false);
+      odswiezKlasyListy(true);
       odswiezMeta();
 
       if (metaTimer) clearInterval(metaTimer);
