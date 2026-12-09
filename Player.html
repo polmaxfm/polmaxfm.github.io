@@ -68,15 +68,11 @@
       background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(0, 187, 249, 0.22));
       color: #9efeff;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
     }
     .btn-pobierz-m3u:hover {
       background: linear-gradient(135deg, #00f5d4, #00bbf9);
       border-color: #00f5d4;
       color: #071324;
-    }
-    .btn-pobierz-m3u:active {
-      transform: scale(0.95);
     }
     .btn-pobierz-m3u.pobrano {
       background: linear-gradient(135deg, #00f5d4, #00bbf9);
@@ -142,25 +138,23 @@
       margin-bottom: 6px;
       border-radius: 10px;
       cursor: pointer;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.06), rgba(76, 201, 240, 0.06));
+      background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.1);
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .element-stacji:hover {
-      background: linear-gradient(90deg, rgba(255, 126, 179, 0.22), rgba(76, 201, 240, 0.22));
+      background: rgba(76, 201, 240, 0.2);
       border-color: #72efdd;
-      transform: translateX(2px);
     }
     .element-stacji.fokus-listy {
       border-color: #ffd166;
-      box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.45);
-      background: linear-gradient(90deg, rgba(255, 209, 102, 0.18), rgba(76, 201, 240, 0.18));
+      outline: 2px solid #ffd166;
+      outline-offset: -2px;
+      background: rgba(255, 209, 102, 0.22);
     }
     .element-stacji.aktywna {
       background: linear-gradient(90deg, #ff4d8d, #7209b7, #3a86ff);
       border-color: #ffd166;
       font-weight: bold;
-      box-shadow: 0 5px 18px rgba(114, 9, 183, 0.5);
     }
 
     /* Górny rząd: numer i nazwa stacji w jednej linii */
@@ -194,11 +188,11 @@
       font-size: 1.12rem;
       line-height: 1.25;
       padding-right: 24px;
-      will-change: transform;
     }
 
-    /* Płynne przesuwanie w lewo dla zbyt długich nazw */
-    .okno-nazwy.przewijana .nazwa-w-liscie {
+    /* Animacja nazwy tylko dla aktywnej lub aktualnie zaznaczonej pilotem pozycji */
+    .element-stacji.aktywna .okno-nazwy.przewijana .nazwa-w-liscie,
+    .element-stacji.fokus-listy .okno-nazwy.przewijana .nazwa-w-liscie {
       animation: przesunNazweWLewo var(--czas-przewijania, 8s) linear infinite;
     }
 
@@ -231,15 +225,11 @@
       color: #e6f9ff;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
     }
     .btn-ikona-mala:hover {
       background: rgba(76, 201, 240, 0.28);
       border-color: #ffd166;
       color: #ffffff;
-    }
-    .btn-ikona-mala:active {
-      transform: scale(0.95);
     }
     .btn-ikona-mala.skopiowano {
       background: linear-gradient(135deg, #00f5d4, #00bbf9);
@@ -281,7 +271,6 @@
       font-size: 1.06rem;
       font-weight: bold;
       color: #ffd166;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
     .audycja-info {
       font-size: 0.9rem;
@@ -310,7 +299,6 @@
       cursor: pointer;
       color: #ffffff;
       background: linear-gradient(135deg, #ff4d8d, #ff9966);
-      box-shadow: 0 3px 10px rgba(255, 77, 141, 0.35);
       white-space: nowrap;
     }
     .btn-nav:hover {
@@ -368,7 +356,6 @@
       color: #e6f9ff;
       text-decoration: none;
       cursor: pointer;
-      transition: background 0.15s ease, border-color 0.15s ease;
     }
     .btn-dolny-ikona:hover {
       border-color: #ffd166;
@@ -484,7 +471,8 @@
       nazwaPlikuM3U: "lista-radiowa.m3u",
       metaEndpoint: "https://radio.polmax.serv00.net/radio-skrypt/meta.php",
       interwalMetaMs: 20000,
-      czasWpisuPilotemMs: 950
+      czasWpisuPilotemMs: 950,
+      opoznieniePrzytrzymaniaMs: 75
     };
 
     const IKONA_KOPIUJ = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
@@ -517,6 +505,7 @@
     let metaTimer = null;
     let pilotBufor = "";
     let pilotTimer = null;
+    let ostatniKrokPilotaCzas = 0;
 
     async function pobierzPlaylisteNaDysk() {
       const nazwaPliku = KONFIGURACJA.nazwaPlikuM3U || "lista-radiowa.m3u";
@@ -667,16 +656,43 @@
       }
     }
 
+    function przewinElementDoWidoku(el) {
+      if (!el) return;
+      const dolnyPasek = document.getElementById("dolnyOdtwarzacz");
+      const wysokoscPaska = dolnyPasek ? dolnyPasek.offsetHeight : 140;
+      const rect = el.getBoundingClientRect();
+      const gornyMargines = 12;
+      const dolnaGranica = window.innerHeight - wysokoscPaska - 12;
+
+      if (rect.top < gornyMargines) {
+        window.scrollBy({
+          top: rect.top - gornyMargines,
+          behavior: "auto"
+        });
+      } else if (rect.bottom > dolnaGranica) {
+        window.scrollBy({
+          top: rect.bottom - dolnaGranica,
+          behavior: "auto"
+        });
+      }
+    }
+
     function odswiezKlasyListy(przewinDoFokusu = false) {
       const elementy = listaStacjiEl.querySelectorAll(".element-stacji[data-indeks]");
+      let elFokusu = null;
+
       elementy.forEach((el) => {
         const idx = Number(el.dataset.indeks);
         el.classList.toggle("aktywna", idx === aktualnyIndeks);
         el.classList.toggle("fokus-listy", idx === fokusListyIndeks);
-        if (przewinDoFokusu && idx === fokusListyIndeks) {
-          el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        if (idx === fokusListyIndeks) {
+          elFokusu = el;
         }
       });
+
+      if (przewinDoFokusu && elFokusu) {
+        przewinElementDoWidoku(elFokusu);
+      }
     }
 
     function wlaczStacje(indeks) {
@@ -716,7 +732,8 @@
       if (pos === -1) {
         pos = kierunek > 0 ? 0 : widoczneIdx.length - 1;
       } else {
-        pos = (pos + kierunek + widoczneIdx.length) % widoczneIdx.length;
+        // Zatrzymanie na początku i na końcu listy bez nagłego przeskoku na drugi koniec
+        pos = Math.max(0, Math.min(widoczneIdx.length - 1, pos + kierunek));
       }
 
       fokusListyIndeks = widoczneIdx[pos];
@@ -911,12 +928,22 @@
 
       if (klawisz === "ArrowDown" || kod === "ArrowDown") {
         e.preventDefault();
+        const teraz = performance.now();
+        if (e.repeat && teraz - ostatniKrokPilotaCzas < KONFIGURACJA.opoznieniePrzytrzymaniaMs) {
+          return;
+        }
+        ostatniKrokPilotaCzas = teraz;
         przesunFokusPoLiscie(1);
         return;
       }
 
       if (klawisz === "ArrowUp" || kod === "ArrowUp") {
         e.preventDefault();
+        const teraz = performance.now();
+        if (e.repeat && teraz - ostatniKrokPilotaCzas < KONFIGURACJA.opoznieniePrzytrzymaniaMs) {
+          return;
+        }
+        ostatniKrokPilotaCzas = teraz;
         przesunFokusPoLiscie(-1);
         return;
       }
