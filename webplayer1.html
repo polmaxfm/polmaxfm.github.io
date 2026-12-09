@@ -29,7 +29,7 @@
       width: 100vw;
       height: 100vh;
       text-align: center;
-      padding-bottom: 130px;
+      padding-bottom: 145px;
       box-sizing: border-box;
     }
 
@@ -142,6 +142,8 @@
       background-color: #4CAF50;
       color: white;
       font-weight: bold;
+      outline: 3px solid #ffffff;
+      outline-offset: -2px;
     }
 
     ul, li, a {
@@ -164,7 +166,7 @@
 </head>
 
 <body>
-  <div class="panel12">
+  <div class="panel12" id="panel12">
     <h1>Kanały radiowe<br>z grupy Polmax FM</h1>
 
     <ul>
@@ -257,6 +259,8 @@
         });
     })();
 
+    const panelEl = document.getElementById('panel12');
+    const stickyEl = document.getElementById('sticky');
     const audioPlayer = document.getElementById('audio-player');
     const menuLinks = Array.from(document.querySelectorAll('.menu-link'));
     const prevChannelBtn = document.getElementById('prev-channel-btn');
@@ -265,18 +269,45 @@
 
     let currentIndex = -1;
 
+    function przewinDoAktywnejStacji(targetEl) {
+      if (!targetEl || !panelEl) return;
+
+      const targetItem = targetEl.closest('li') || targetEl;
+      const panelRect = panelEl.getBoundingClientRect();
+      const itemRect = targetItem.getBoundingClientRect();
+      const stickyHeight = stickyEl ? stickyEl.offsetHeight : 90;
+
+      const gornyMargines = 16;
+      const dolnyMargines = stickyHeight + 16;
+
+      const widocznaGora = panelRect.top + gornyMargines;
+      const widocznyDol = panelRect.bottom - dolnyMargines;
+
+      if (itemRect.top < widocznaGora) {
+        panelEl.scrollBy({
+          top: itemRect.top - widocznaGora,
+          behavior: 'auto'
+        });
+      } else if (itemRect.bottom > widocznyDol) {
+        panelEl.scrollBy({
+          top: itemRect.bottom - widocznyDol,
+          behavior: 'auto'
+        });
+      }
+    }
+
     menuLinks.forEach((link, index) => {
       link.setAttribute('tabindex', '0');
 
       link.addEventListener('click', function (event) {
         event.preventDefault();
-        playChannelByIndex(index, false);
+        playChannelByIndex(index, true);
       });
 
       link.addEventListener('keydown', function (event) {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
-          playChannelByIndex(index, false);
+          playChannelByIndex(index, true);
         }
       });
 
@@ -287,13 +318,13 @@
       });
     });
 
-    function playChannelByIndex(index, moveFocusToLink = false) {
+    function playChannelByIndex(index, moveFocusToLink = true) {
       if (menuLinks.length === 0) return;
 
       currentIndex = (index + menuLinks.length) % menuLinks.length;
       const targetLink = menuLinks[currentIndex];
       const audioSrc = targetLink.getAttribute('href');
-      const stationName = targetLink.textContent.trim();
+      const stationName = `${currentIndex + 1}. ${targetLink.textContent.trim()}`;
 
       menuLinks.forEach(item => item.classList.remove('active'));
       targetLink.classList.add('active');
@@ -304,30 +335,30 @@
 
       if (moveFocusToLink) {
         targetLink.focus({ preventScroll: true });
-        targetLink.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
+      przewinDoAktywnejStacji(targetLink);
 
       audioPlayer.src = audioSrc;
       audioPlayer.play().catch(() => {});
     }
 
-    function nextChannel(moveFocusToLink = false) {
+    function nextChannel(moveFocusToLink = true) {
       playChannelByIndex(currentIndex + 1, moveFocusToLink);
     }
 
-    function prevChannel(moveFocusToLink = false) {
+    function prevChannel(moveFocusToLink = true) {
       playChannelByIndex(currentIndex - 1, moveFocusToLink);
     }
 
     if (prevChannelBtn) {
       prevChannelBtn.addEventListener('click', function () {
-        prevChannel(false);
+        prevChannel(true);
       });
     }
 
     if (nextChannelBtn) {
       nextChannelBtn.addEventListener('click', function () {
-        nextChannel(false);
+        nextChannel(true);
       });
     }
 
@@ -369,7 +400,6 @@
     }
 
     function zmienTlo() {
-      const stickyEl = document.getElementById("sticky");
       if (stickyEl) {
         stickyEl.style.backgroundColor = losowyKolor();
       }
