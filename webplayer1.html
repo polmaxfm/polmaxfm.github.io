@@ -99,6 +99,14 @@
       outline: 3px solid #ffffff;
     }
 
+    audio.audio-slot {
+      max-width: 100%;
+    }
+
+    audio.audio-slot.ukryty-slot {
+      display: none;
+    }
+
     ul {
       list-style-type: none;
       margin: 0 auto;
@@ -235,7 +243,8 @@
         </svg>
       </button>
 
-      <audio id="audio-player" controls></audio>
+      <audio id="audio-player-a" class="audio-slot" controls></audio>
+      <audio id="audio-player-b" class="audio-slot ukryty-slot" controls></audio>
     </div>
   </div>
 
@@ -259,15 +268,137 @@
         });
     })();
 
+    const LIMIT_OCZEKIWANIA_MS = 10000;
+
     const panelEl = document.getElementById('panel12');
     const stickyEl = document.getElementById('sticky');
-    const audioPlayer = document.getElementById('audio-player');
+    const slotA = document.getElementById('audio-player-a');
+    const slotB = document.getElementById('audio-player-b');
     const menuLinks = Array.from(document.querySelectorAll('.menu-link'));
     const prevChannelBtn = document.getElementById('prev-channel-btn');
     const nextChannelBtn = document.getElementById('next-channel-btn');
     const nowPlayingEl = document.getElementById('now-playing');
 
     let currentIndex = -1;
+    let aktywnySlot = slotA;
+    let oczekujacySlot = null;
+    let oczekiwanieTimer = null;
+    let numerProbyPrzelaczenia = 0;
+
+    function zatrzymajSlot(slot) {
+      if (!slot) return;
+      try {
+        slot.pause();
+        slot.removeAttribute('src');
+        slot.load();
+      } catch (e) {}
+    }
+
+    function uaktywnijSlotWidoczny(slotDoPokazania, slotDoUkrycia) {
+      slotDoPokazania.classList.remove('ukryty-slot');
+      slotDoUkrycia.classList.add('ukryty-slot');
+      aktywnySlot = slotDoPokazania;
+    }
+
+    function anulujOczekiwanieNaNowyStrumien(zatrzymajOczekujacy = true) {
+      if (oczekiwanieTimer) {
+        clearTimeout(oczekiwanieTimer);
+        oczekiwanieTimer = null;
+      }
+      if (zatrzymajOczekujacy && oczekujacySlot) {
+        zatrzymajSlot(oczekujacySlot);
+        oczekujacySlot = null;
+      }
+    }
+
+    function ustawStatusOdtwarzania(tekst) {
+      if (nowPlayingEl) {
+        nowPlayingEl.textContent = tekst;
+      }
+    }
+
+    function uruchomStrumienBezPrzerwy(url, stationName) {
+      const idProby = ++numerProbyPrzelaczenia;
+      anulujOczekiwanieNaNowyStrumien(true);
+
+      const poprzedniSlot = aktywnySlot;
+      const czyPoprzedniGra =
+        poprzedniSlot &&
+        Boolean(poprzedniSlot.currentSrc || poprzedniSlot.src) &&
+        !poprzedniSlot.paused &&
+        !poprzedniSlot.ended;
+
+      if (!czyPoprzedniGra) {
+        uaktywnijSlotWidoczny(poprzedniSlot, poprzedniSlot === slotA ? slotB : slotA);
+        ustawStatusOdtwarzania(`Grane: ${stationName}`);
+        poprzedniSlot.src = url;
+        poprzedniSlot.play().catch(() => {});
+        return;
+      }
+
+      const nowySlot = poprzedniSlot === slotA ? slotB : slotA;
+      oczekujacySlot = nowySlot;
+      let zakonczone = false;
+
+      const sprzatajNasluchy = () => {
+        nowySlot.removeEventListener('playing', onNowyZaczalGrac);
+        nowySlot.removeEventListener('error', onNowyBlad);
+        if (oczekiwanieTimer) {
+          clearTimeout(oczekiwanieTimer);
+          oczekiwanieTimer = null;
+        }
+      };
+
+      const przejmijOdtwarzanie = () => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        zakonczone = true;
+        sprzatajNasluchy();
+
+        zatrzymajSlot(poprzedniSlot);
+        oczekujacySlot = null;
+        uaktywnijSlotWidoczny(nowySlot, poprzedniSlot);
+        ustawStatusOdtwarzania(`Grane: ${stationName}`);
+      };
+
+      const zakonczPoLimicie10s = () => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        zakonczone = true;
+        sprzatajNasluchy();
+
+        zatrzymajSlot(poprzedniSlot);
+        zatrzymajSlot(nowySlot);
+        oczekujacySlot = null;
+        uaktywnijSlotWidoczny(nowySlot, poprzedniSlot);
+        ustawStatusOdtwarzania(`${stationName} (brak odpowiedzi po 10 s — zatrzymano)`);
+      };
+
+      const onNowyZaczalGrac = () => {
+        przejmijOdtwarzanie();
+      };
+
+      const onNowyBlad = () => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        zatrzymajSlot(nowySlot);
+        ustawStatusOdtwarzania(`${stationName} (błąd strumienia — czekam do 10 s...)`);
+      };
+
+      nowySlot.addEventListener('playing', onNowyZaczalGrac);
+      nowySlot.addEventListener('error', onNowyBlad);
+
+      oczekiwanieTimer = setTimeout(() => {
+        if (zakonczone || idProby !== numerProbyPrzelaczenia) return;
+        const czyNowyRealnieGra = !nowySlot.paused && !nowySlot.ended && nowySlot.readyState >= 2;
+        if (czyNowyRealnieGra) {
+          przejmijOdtwarzanie();
+        } else {
+          zakonczPoLimicie10s();
+        }
+      }, LIMIT_OCZEKIWANIA_MS);
+
+      ustawStatusOdtwarzania(`Grane: ${stationName} (buforowanie...)`);
+      nowySlot.src = url;
+      nowySlot.play().catch(() => {});
+    }
 
     function przewinDoAktywnejStacji(targetEl) {
       if (!targetEl || !panelEl) return;
@@ -329,17 +460,12 @@
       menuLinks.forEach(item => item.classList.remove('active'));
       targetLink.classList.add('active');
 
-      if (nowPlayingEl) {
-        nowPlayingEl.textContent = `Grane: ${stationName}`;
-      }
-
       if (moveFocusToLink) {
         targetLink.focus({ preventScroll: true });
       }
       przewinDoAktywnejStacji(targetLink);
 
-      audioPlayer.src = audioSrc;
-      audioPlayer.play().catch(() => {});
+      uruchomStrumienBezPrzerwy(audioSrc, stationName);
     }
 
     function nextChannel(moveFocusToLink = true) {
