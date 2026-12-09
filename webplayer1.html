@@ -1,310 +1,382 @@
 <!DOCTYPE html>
-<html>
+<html lang="pl">
 <head>
+  <meta charset="utf-8" />
   <title>WebPlayer - stacje radiowe</title>
-<meta http-equiv="content-type" content="text/html; charset=utf-8" />
-<meta name="description" content="Webplayer stacji radiowych - odtwarzacz online stacji internetowych" />
-<meta name="keywords" content="radio muzyka dance discopolo taniec rytm transmisja remix muzyka webplayer" />
-<meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Webplayer stacji radiowych - odtwarzacz online stacji internetowych" />
+  <meta name="keywords" content="radio muzyka dance discopolo taniec rytm transmisja remix muzyka webplayer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-
-
-<style>
+  <style>
     body {
-       background-image: url("images/tlo111.jpg");
-      }
+      margin: 0;
+      background-image: url("images/tlo111.jpg");
+      color: lime;
+      font-family: sans-serif;
+    }
+
     div.panel12 {
-        background-image: url("images/pexels.jpg");
-        background-repeat: no-repeat;
-        background-attachment: fixed;
-        position:fixed; left:0; righ:0; top:0; bottom:0;
-        background-size: cover;
-        overflow: auto;
-        width:100vw;
-        height:100vh;
-      }
+      background-image: url("images/pexels.jpg");
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      position: fixed;
+      left: 0;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      background-size: cover;
+      overflow: auto;
+      width: 100vw;
+      height: 100vh;
+      text-align: center;
+      padding-bottom: 130px;
+      box-sizing: border-box;
+    }
 
+    h1 {
+      font-size: 28px;
+      color: lime;
+      margin: 20px 0 12px;
+    }
 
-div.sticky {
-  position: fixed;
-  bottom: 1px;
-  left: 0;
-  width: 100%;
-  
-  padding: 4px;
-  border-top: 4px solid red;
-  border-bottom: 4px solid red;
-}
+    div.sticky {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 8px 12px;
+      border-top: 4px solid red;
+      border-bottom: 4px solid red;
+      transition: background-color 5s ease-in-out;
+      text-align: center;
+      z-index: 10;
+      box-sizing: border-box;
+    }
 
-#sticky { 
-transition: background-color 5s ease-in-out; /* dodanie efektu przejścia dla tła */
- }
+    .player-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
 
+    .now-playing {
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.75);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: bold;
+    }
 
-  
+    .ch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 2px solid cyan;
+      background-color: #1b263b;
+      color: yellow;
+      cursor: pointer;
+      line-height: 1;
+    }
 
+    .ch-btn svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
 
+    .ch-btn:hover,
+    .ch-btn:focus {
+      background-color: #4CAF50;
+      color: #ffffff;
+      outline: 3px solid #ffffff;
+    }
 
-  
+    ul {
+      list-style-type: none;
+      margin: 0 auto;
+      padding: 6px;
+      width: 55%;
+      max-width: 1000px;
+      background-image: url("images/tlo111.jpg");
+      border: 3px solid blue;
+      font-size: 22px;
+      box-sizing: border-box;
+    }
 
-      /* Stylowanie menu */
+    li {
+      border: 3px solid cyan;
+      margin: 7px 6px;
+      background-color: brown;
+    }
+
+    li a {
+      display: block;
+      color: yellow;
+      padding: 10px 12px;
+      text-decoration: none;
+    }
+
+    li a:hover {
+      background-color: #555;
+      color: white;
+    }
+
+    /* Wyraźne zaznaczenie dla pilota TV / klawiatury */
+    li a:focus {
+      background-color: #005f73;
+      color: #ffffff;
+      outline: 4px solid #ffffff;
+      outline-offset: -2px;
+    }
+
+    /* Aktualnie grająca stacja */
+    li a.active {
+      background-color: #4CAF50;
+      color: white;
+      font-weight: bold;
+    }
+
+    ul, li, a {
+      border-radius: 11px;
+    }
+
+    .stats {
+      margin-top: 24px;
+      font-size: 18px;
+    }
+
+    @media only screen and (max-width: 600px) {
       ul {
-        list-style-type: yes;
-        margin: 6px 0;
-        padding: 2;
-        width: 80%;
-        background-image: url("images/tlo111.jpg");
-        
-        border: 3px solid blue;
-        font-size: 25px;
+        width: 85%;
+        max-width: 400px;
+        font-size: 18px;
       }
-
-     li {
-        border: 3px solid cyan; /* obramowanie */
-        margin: 7px 6px;
-        background-color: brown;
-      }
-      
-      /* Stylowanie linków w menu */
-      li a {
-        display: block;
-        color: yellow;
-        padding: 4px 5px;
-        text-decoration: none;
-      }
-      
-      /* Zmiana koloru linków po najechaniu myszą */
-      li a:hover {
-        background-color: #555;
-        color: white;
-      }
-
-      
-      /* Stylowanie wybranego linku */
-      .active {
-        background-color: #4CAF50;
-        color: white;
-      }
-  
-ul , li , a {
-  border-radius: 11px;
-}
-  
-  
-  
-  
-  
-  
-  
-  
-  /* Ustawienie szerokości dla komputerów */
-ul {
-  width: 55%;
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-/* Ustawienie szerokości dla urządzeń mobilnych */
-@media only screen and (max-width: 600px) {
-  ul {
-    width: 80%;
-    max-width: 400px;
-    margin: 0 auto;
-  }
-}
-
-
-</style>
-
+    }
+  </style>
 </head>
 
-
-
-
-
-
-
-
-
 <body>
-<div class="panel12">
+  <div class="panel12">
+    <h1>Kanały radiowe<br>z grupy Polmax FM</h1>
 
-<center>
+    <ul>
+      <li><a href="https://stream.zeno.fm/1gg3kbnzbceuv" class="menu-link">Polmax FM</a></li>
+      <li><a href="https://stream.zeno.fm/szxcunxzbceuv" class="menu-link">Polmax 2</a></li>
+      <li><a href="https://stream.zeno.fm/2p4yw9sd8yzuv" class="menu-link">Polmax 3</a></li>
+      <li><a href="https://stream.zeno.fm/vvzbho31ocptv" class="menu-link">Polmax 4</a></li>
+      <li><a href="https://stream.zeno.fm/tzgtdiys1douv" class="menu-link">Redmax</a></li>
+      <li><a href="https://stream.zeno.fm/5hfdntgf8yzuv" class="menu-link">Misiek - (Biesiada)</a></li>
+      <li><a href="https://stream.zeno.fm/nvz73r6m7yzuv" class="menu-link">Aniołek - (Religijne)</a></li>
+      <li><a href="https://stream.zeno.fm/xwvpgfvk7yzuv" class="menu-link">Zabawa</a></li>
+      <li><a href="https://stream.zeno.fm/paenimadjwzvv" class="menu-link">Radyjko 6</a></li>
+      <li><a href="https://stream.zeno.fm/vorzdeodup8uv" class="menu-link">Polmax Kolędy</a></li>
+      <li><a href="lista-radiowa.m3u" download>Lista .m3u pobierz</a></li>
+      <li><a href="radio-stream.m3u" download>radio-stream link</a></li>
+    </ul>
 
+    <h1>Inne Stacje</h1>
 
-<font size="4" color="lime">
-  <h1>Kanały radiowe
-<br> z grupy Polmax FM</h1>
- 
-<br><center>
+    <ul>
+      <li><a href="https://ic2.smcdn.pl/3990-1.aac" class="menu-link">Vox FM</a></li>
+      <li><a href="https://n20a-eu.rcs.revma.com/cvswvmyewzzuv" class="menu-link">Disco Radio</a></li>
+      <li><a href="https://sluchaj2.radiopark.biz.pl:8443/fest" class="menu-link">Radio Fest</a></li>
+      <li><a href="https://play.radioftb.net:8022/stream" class="menu-link">FTB - Discopolo</a></li>
+      <li><a href="https://s1.slotex.pl/shoutcast/7432/listen.xtl?sid=1/stream" class="menu-link">Discoparty</a></li>
+      <li><a href="https://play.radioftb.net:8000/stream" class="menu-link">FTB - Club</a></li>
+      <li><a href="https://s3.slotex.pl/shoutcast/7354/stream?sid=1/stream" class="menu-link">Discoparty -Club</a></li>
+      <li><a href="https://listen.technobase.fm/tunein-aac-hd" class="menu-link">Technobase FM</a></li>
+      <li><a href="https://club-high.rautemusik.fm/stream.mp3" class="menu-link">Raute FM</a></li>
+      <li><a href="https://schlager-high.rautemusik.fm" class="menu-link">Schlager Raute FM</a></li>
+      <li><a href="http://best-of-schlager-high.rautemusik.fm" class="menu-link">Best-of-schlager Raute FM</a></li>
+      <li><a href="https://stream10.hosterion.pl/8066/stream" class="menu-link">Śląskie Radio</a></li>
+      <li><a href="https://s3.slotex.pl/shoutcast/7770/listen.xtl?sid=1" class="menu-link">Bercik Silesia</a></li>
+      <li><a href="http://s1.slotex.pl:7022/graj.mp3" class="menu-link">Radio Śląsk</a></li>
+      <li><a href="https://s3.slotex.pl:7136/stream" class="menu-link">Best Radio -śląskie</a></li>
+      <li><a href="https://streaming.g-news.pl:8030/fr1" class="menu-link">Folk Kielce Dab+</a></li>
+      <li><a href="https://stream12.hosterion.pl/stream/radioalex/stream" class="menu-link">Radio Alex stare</a></li>
+      <li><a href="https://srv0.streamradiowy.eu/radioalex?1072487207" class="menu-link">Radio Alex nowe</a></li>
+      <li><a href="https://s1.slotex.pl/shoutcast/7350/listen.xtl" class="menu-link">radiosilesia.de</a></li>
+      <li><a href="https://s.red7.pl/stream192aac" class="menu-link">Red7 główny</a></li>
+      <li><a href="https://s.red7.pl/disco256" class="menu-link">Red7 discopolo</a></li>
+      <li><a href="http://p.onlineradiobox.com/pl/radiohit1076/player/?cs=pl.radiohit1076&played=1" target="_blank" rel="noopener">HIT Włocławek</a></li>
+    </ul>
 
-            <ul>
+    <div class="stats">
+      <p>Osób online: <strong id="licznik-online">-</strong></p>
+      <p>Wszystkich odwiedzin: <strong id="licznik-razem">-</strong></p>
+    </div>
+  </div>
 
-               <li><a href="https://stream.zeno.fm/1gg3kbnzbceuv" class="menu-link">Polmax FM</a></li>
-               <li><a href="https://stream.zeno.fm/szxcunxzbceuv" class="menu-link">Polmax 2</a></li>
-               <li><a href="https://stream.zeno.fm/2p4yw9sd8yzuv" class="menu-link">Polmax 3</a></li>
-               <li><a href="https://stream.zeno.fm/vvzbho31ocptv" class="menu-link">Polmax 4</a></li>
-               <li><a href="https://stream.zeno.fm/tzgtdiys1douv" class="menu-link">Redmax</a></li>
-               <li><a href="https://stream.zeno.fm/5hfdntgf8yzuv" class="menu-link">Misiek - (Biesiada)</a></li>
-               <li><a href="https://stream.zeno.fm/nvz73r6m7yzuv" class="menu-link">Aniołek - (Religijne)</a></li>
-               <li><a href="https://stream.zeno.fm/xwvpgfvk7yzuv" class="menu-link">Zabawa</a></li>
-               <li><a href="https://stream.zeno.fm/paenimadjwzvv" class="menu-link">Radyjko 6</a></li>
-               <li><a href="https://stream.zeno.fm/vorzdeodup8uv" class="menu-link">Polmax Kolędy</a></li>
-               <br>
-               <li><a href="lista-radiowa.m3u" download>Lista .m3u pobierz</a></li>
-               <li><a href="radio-stream.m3u" download>radio-stream link</a></li>
-             </ul>
-      
-       <br><h1/>Inne Stacje</h1>
-       <br>
-           <ul>
-               <li><a href="https://ic2.smcdn.pl/3990-1.aac" class="menu-link">Vox FM</a></li>
-               <li><a href="https://n20a-eu.rcs.revma.com/cvswvmyewzzuv" class="menu-link">Disco Radio</a></li>
-               <li><a href="https://sluchaj2.radiopark.biz.pl:8443/fest" class="menu-link">Radio Fest</a></li>
-               <li><a href="https://play.radioftb.net:8022/stream" class="menu-link">FTB - Discopolo</a></li>
-               <li><a href="https://s1.slotex.pl/shoutcast/7432/listen.xtl?sid=1/stream" class="menu-link">Discoparty</a></li>
-               <li><a href="https://play.radioftb.net:8000/stream" class="menu-link">FTB - Club</a></li>
-               <li><a href="https://s3.slotex.pl/shoutcast/7354/stream?sid=1/stream" class="menu-link">Discoparty -Club</a></li>
-               <li><a href="https://listen.technobase.fm/tunein-aac-hd" class="menu-link">Technobase FM</a></li>
-               <li><a href="https://club-high.rautemusik.fm/stream.mp3" class="menu-link">Raute FM</a></li>
-               <li><a href="https://schlager-high.rautemusik.fm" class="menu-link">Schlager Raute FM</a></li>
-               <li><a href="http://best-of-schlager-high.rautemusik.fm" class="menu-link">Best-of-schlager Raute FM</a></li>
-               <li><a href="https://stream10.hosterion.pl/8066/stream" class="menu-link">Śląskie Radio</a></li>
-               <li><a href="https://s3.slotex.pl/shoutcast/7770/listen.xtl?sid=1" class="menu-link">Bercik Silesia</a></li>
-               <li><a href="http://s1.slotex.pl:7022/graj.mp3">Radio Śląsk</a></li>
-               <li><a href="https://s3.slotex.pl:7136/stream" class="menu-link">Best Radio -śląskie</a></li>
-               <li><a href="https://streaming.g-news.pl:8030/fr1" class="menu-link">Folk Kielce Dab+</a></li>
-               <li><a href="https://stream12.hosterion.pl/stream/radioalex/stream" class="menu-link">Radio Alex stare</a></li>
-               <li><a href="https://srv0.streamradiowy.eu/radioalex?1072487207" class="menu-link">Radio Alex nowe</a></li>
-               <li><a href="https://s3.slotex.pl/shoutcast/7770/listen.xtl?sid=1" class="menu-link">Bercik Silesia</a></li>
-               <li><a href="https://s1.slotex.pl/shoutcast/7350/listen.xtl" class="menu-link">radiosilesia.de</a></li>
-               <li><a href="https://s.red7.pl/stream192aac" class="menu-link">Red7 główny</a></li>
-               <li><a href="https://s.red7.pl/disco256" class="menu-link">Red7 discopolo</a></li>
-               <li><a href="http://p.onlineradiobox.com/pl/radiohit1076/player/?cs=pl.radiohit1076&played=1">HIT Włocławek</a></li>
+  <div class="sticky" id="sticky">
+    <div class="player-bar">
+      <span class="now-playing" id="now-playing">Wybrana stacja: brak</span>
 
-             
+      <button type="button" class="ch-btn" id="prev-channel-btn" title="Poprzedni kanał" aria-label="Poprzedni kanał">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/>
+        </svg>
+        <span>Wstecz</span>
+      </button>
 
-             </ul>
+      <button type="button" class="ch-btn" id="next-channel-btn" title="Następny kanał" aria-label="Następny kanał">
+        <span>Next</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+        </svg>
+      </button>
 
+      <audio id="audio-player" controls></audio>
+    </div>
+  </div>
 
-<br>
-<br>
+  <script>
+    (function () {
+      const endpoint = 'https://polmax.serv00.net/licznik/licznik.php?from=' + encodeURIComponent(window.location.href);
 
-<p>Osób online: <strong id="licznik-online">-</strong></p>
-<p>Wszystkich odwiedzin: <strong id="licznik-razem">-</strong></p>
-
-<script>
-(function () {
-  const endpoint = 'https://polmax.serv00.net/licznik/licznik.php?from=' + encodeURIComponent(window.location.href);
-
-  fetch(endpoint)
-    .then(function (res) { return res.json(); })
-    .then(function (data) {
-      const onlineEl = document.getElementById('licznik-online');
-      const totalEl  = document.getElementById('licznik-razem');
-      if (onlineEl) onlineEl.textContent = data.online ?? 0;
-      if (totalEl)  totalEl.textContent  = data.total ?? 0;
-    })
-    .catch(function () {
-      const onlineEl = document.getElementById('licznik-online');
-      const totalEl  = document.getElementById('licznik-razem');
-      if (onlineEl) onlineEl.textContent = '0';
-      if (totalEl)  totalEl.textContent  = '0';
-    });
-})();
-</script>
-  
-<br>
-<br>
-<br>
-  
-  
-  
-  
-  
-  
-  
-
-
-<div class="sticky" id="sticky">
-<center>
-
-<audio id="audio-player" controls>
-      <source id="audio-source" src="" type="audio/mpeg">
-    </audio>
-
-<script>
-      // Pobranie elementów DOM
-      const audioPlayer = document.getElementById('audio-player');
-      const audioSource = document.getElementById('audio-source');
-      const menuLinks = document.querySelectorAll('.menu-link');
-      
-      // Przypisanie funkcji do kliknięcia na link menu
-      menuLinks.forEach(link => {
-        link.addEventListener('click', function(event) {
-          event.preventDefault();
-          const audioSrc = link.getAttribute('href');
-          audioSource.setAttribute('src', audioSrc);
-          audioPlayer.load();
-          audioPlayer.play();
+      fetch(endpoint)
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          const onlineEl = document.getElementById('licznik-online');
+          const totalEl = document.getElementById('licznik-razem');
+          if (onlineEl) onlineEl.textContent = data.online ?? 0;
+          if (totalEl) totalEl.textContent = data.total ?? 0;
+        })
+        .catch(function () {
+          const onlineEl = document.getElementById('licznik-online');
+          const totalEl = document.getElementById('licznik-razem');
+          if (onlineEl) onlineEl.textContent = '0';
+          if (totalEl) totalEl.textContent = '0';
         });
-        
-        link.addEventListener('auxclick', function(event) {
-          window.open(link.getAttribute('href'), '_blank');
-        });
+    })();
+
+    const audioPlayer = document.getElementById('audio-player');
+    const menuLinks = Array.from(document.querySelectorAll('.menu-link'));
+    const prevChannelBtn = document.getElementById('prev-channel-btn');
+    const nextChannelBtn = document.getElementById('next-channel-btn');
+    const nowPlayingEl = document.getElementById('now-playing');
+
+    let currentIndex = -1;
+
+    menuLinks.forEach((link, index) => {
+      link.setAttribute('tabindex', '0');
+
+      link.addEventListener('click', function (event) {
+        event.preventDefault();
+        playChannelByIndex(index, false);
       });
-    </script>
 
+      link.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          playChannelByIndex(index, false);
+        }
+      });
 
+      link.addEventListener('auxclick', function (event) {
+        if (event.button === 1) {
+          window.open(link.getAttribute('href'), '_blank', 'noopener');
+        }
+      });
+    });
 
- 
+    function playChannelByIndex(index, moveFocusToLink = false) {
+      if (menuLinks.length === 0) return;
 
+      currentIndex = (index + menuLinks.length) % menuLinks.length;
+      const targetLink = menuLinks[currentIndex];
+      const audioSrc = targetLink.getAttribute('href');
+      const stationName = targetLink.textContent.trim();
 
+      menuLinks.forEach(item => item.classList.remove('active'));
+      targetLink.classList.add('active');
 
-    
-
-    <script>
-      function losowyKolor() {
-        /* generowanie losowego koloru w formacie RGB */
-        var r = Math.floor(Math.random() * 256);
-        var g = Math.floor(Math.random() * 256);
-        var b = Math.floor(Math.random() * 256);
-        var kolor = "rgb(" + r + ", " + g + ", " + b + ")";
-        return kolor;
+      if (nowPlayingEl) {
+        nowPlayingEl.textContent = `Grane: ${stationName}`;
       }
 
-      function zmienTlo() {
-        /* ustawienie nowego koloru tła co 5 sekund */
-        document.getElementById("sticky").style.backgroundColor = losowyKolor();
-        setTimeout(zmienTlo, 5000);
+      if (moveFocusToLink) {
+        targetLink.focus({ preventScroll: true });
+        targetLink.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
-      
-      zmienTlo(); /* wywołanie funkcji zmiany tła */
-    </script>
 
+      audioPlayer.src = audioSrc;
+      audioPlayer.play().catch(() => {});
+    }
 
+    function nextChannel(moveFocusToLink = false) {
+      playChannelByIndex(currentIndex + 1, moveFocusToLink);
+    }
 
+    function prevChannel(moveFocusToLink = false) {
+      playChannelByIndex(currentIndex - 1, moveFocusToLink);
+    }
 
+    if (prevChannelBtn) {
+      prevChannelBtn.addEventListener('click', function () {
+        prevChannel(false);
+      });
+    }
 
+    if (nextChannelBtn) {
+      nextChannelBtn.addEventListener('click', function () {
+        nextChannel(false);
+      });
+    }
 
+    document.addEventListener('keydown', function (event) {
+      if (
+        event.key === 'ChannelUp' ||
+        event.key === 'MediaTrackNext' ||
+        event.keyCode === 166
+      ) {
+        event.preventDefault();
+        nextChannel(true);
+        return;
+      }
 
+      if (
+        event.key === 'ChannelDown' ||
+        event.key === 'MediaTrackPrevious' ||
+        event.keyCode === 167
+      ) {
+        event.preventDefault();
+        prevChannel(true);
+        return;
+      }
 
-   
+      if (event.key === 'n' || event.key === 'N') {
+        event.preventDefault();
+        nextChannel(true);
+      } else if (event.key === 'p' || event.key === 'P') {
+        event.preventDefault();
+        prevChannel(true);
+      }
+    });
 
-</div>
-</center>
+    function losowyKolor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
 
+    function zmienTlo() {
+      const stickyEl = document.getElementById("sticky");
+      if (stickyEl) {
+        stickyEl.style.backgroundColor = losowyKolor();
+      }
+      setTimeout(zmienTlo, 5000);
+    }
 
-
-
-
-<br>
-<br>
-<br>
-<br>
-
-</div>
-</font>
-</center>
+    zmienTlo();
+  </script>
 </body>
 </html>
