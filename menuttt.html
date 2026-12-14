@@ -9,15 +9,26 @@
 
 <script>
 (function () {
-  const endpoint = 'https://polmax.serv00.net.pl/licznik/licznik.php?from=' + encodeURIComponent(window.location.href);
+      const endpoint = 'https://polmax.serv00.net/licznik/licznik.php?from=' + encodeURIComponent(window.location.href);
 
-  fetch(endpoint, { cache: 'no-store' })
-    .catch(function () {
-      // Cichy błąd – nic nie wyświetla na stronie
-    });
-})();
+      fetch(endpoint)
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          const onlineEl = document.getElementById('licznik-online');
+          const totalEl = document.getElementById('licznik-razem');
+          if (onlineEl) onlineEl.textContent = data.online ?? 0;
+          if (totalEl) totalEl.textContent = data.total ?? 0;
+        })
+        .catch(function () {
+          const onlineEl = document.getElementById('licznik-online');
+          const totalEl = document.getElementById('licznik-razem');
+          if (onlineEl) onlineEl.textContent = '0';
+          if (totalEl) totalEl.textContent = '0';
+        });
+    })();
 </script>
 
+  
 
   
   <!-- =====================================================================
